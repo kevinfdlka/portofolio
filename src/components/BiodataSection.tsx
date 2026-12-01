@@ -1,12 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { GraduationCap, UserCheck } from "lucide-react";
+import { ArrowUpRight, GraduationCap, UserCheck } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
+import { WhatsAppIcon } from "@/components/BrandIcons";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function BiodataSection() {
   const { data } = usePortfolio();
   const { biodata, profile } = data;
+  const whatsappHref = buildWhatsAppUrl(
+    profile.whatsappNumber,
+    `Halo ${profile.fullName}, saya ingin menghubungi Anda dari website portofolio.`
+  );
 
   const isDataOrExternal =
     biodata.photo.startsWith("data:") ||
@@ -111,6 +117,29 @@ export function BiodataSection() {
                     </dd>
                   </div>
                 ))}
+
+                {profile.whatsappNumber && (
+                  <div className="grid gap-1 py-3 sm:grid-cols-12 sm:items-center sm:gap-4">
+                    <dt className="font-mono text-xs font-medium text-[#737373] sm:col-span-4 dark:text-[#A3A3A3]">
+                      WhatsApp
+                    </dt>
+                    <dd className="sm:col-span-8">
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 font-mono text-sm font-semibold text-[#111111] transition-colors hover:text-[#EA580C] dark:text-[#F5F5F5] dark:hover:text-[#F97316]"
+                      >
+                        <WhatsAppIcon className="h-4 w-4 text-[#EA580C]" />
+                        <span>{profile.whatsappNumber}</span>
+                        <span className="inline-flex items-center gap-0.5 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] px-2 py-0.5 text-[10px] font-medium text-[#525252] transition-colors group-hover:border-[#EA580C] group-hover:text-[#EA580C] dark:border-[#262626] dark:bg-[#141414] dark:text-[#A3A3A3]">
+                          Chat Langsung
+                          <ArrowUpRight className="h-3 w-3" />
+                        </span>
+                      </a>
+                    </dd>
+                  </div>
+                )}
               </dl>
             </div>
 

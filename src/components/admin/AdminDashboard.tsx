@@ -507,7 +507,7 @@ export function AdminDashboard() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Email Kontak
@@ -521,6 +521,26 @@ export function AdminDashboard() {
                       profile: { ...prev.profile, email: e.target.value },
                     }))
                   }
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+                  Nomor WhatsApp
+                </label>
+                <input
+                  type="tel"
+                  value={activeDraft.profile.whatsappNumber}
+                  onChange={(e) =>
+                    updateDraft((prev) => ({
+                      ...prev,
+                      profile: {
+                        ...prev.profile,
+                        whatsappNumber: e.target.value,
+                      },
+                    }))
+                  }
+                  placeholder="082123125788"
                   className={inputClass}
                 />
               </div>

@@ -2,12 +2,17 @@
 
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
-import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/components/BrandIcons";
 import { AnimatedAvatar } from "@/components/AnimatedAvatar";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function HeroSection() {
   const { data } = usePortfolio();
   const { profile } = data;
+  const whatsappHref = buildWhatsAppUrl(
+    profile.whatsappNumber,
+    `Halo ${profile.fullName}, saya melihat portofolio Anda dan ingin berdiskusi.`
+  );
 
   return (
     <section
@@ -81,6 +86,18 @@ export function HeroSection() {
                 >
                   <LinkedInIcon className="h-5 w-5" />
                 </a>
+                {profile.whatsappNumber && (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Chat WhatsApp ${profile.whatsappNumber}`}
+                    title={`WhatsApp: ${profile.whatsappNumber}`}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] text-[#111111] transition-colors duration-200 hover:border-[#EA580C] hover:text-[#EA580C] dark:border-[#262626] dark:bg-[#0D0D0D] dark:text-[#F5F5F5] dark:hover:border-[#EA580C] dark:hover:text-[#F97316]"
+                  >
+                    <WhatsAppIcon className="h-5 w-5" />
+                  </a>
+                )}
               </div>
             </div>
           </div>

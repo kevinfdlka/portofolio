@@ -212,6 +212,7 @@ export interface PortfolioData {
     subheadline: string;
     aboutParagraphs: [string, string];
     email: string;
+    whatsappNumber: string;
     githubUrl: string;
     linkedinUrl: string;
     highlights: Array<{ label: string; value: string }>;

@@ -56,6 +56,7 @@ export interface PortfolioData {
     subheadline: string;
     aboutParagraphs: [string, string];
     email: string;
+    whatsappNumber: string;
     githubUrl: string;
     linkedinUrl: string;
     highlights: Array<{ label: string; value: string }>;
@@ -87,6 +88,7 @@ export const defaultPortfolioData: PortfolioData = {
       "Selain pengembangan Web App dan sistem administrasi berbasis role, saya juga siap menangani kebutuhan IT Support harian — mulai dari troubleshooting perangkat & jaringan, pemeliharaan sistem internal, hingga pembuatan desain visual dan antarmuka digital untuk mendukung produktivitas bisnis.",
     ],
     email: "kevin.fadlika@example.com",
+    whatsappNumber: "082123125788",
     githubUrl: "https://github.com/kevinfdlka",
     linkedinUrl: "https://linkedin.com/in/kevinfdlka",
     highlights: [

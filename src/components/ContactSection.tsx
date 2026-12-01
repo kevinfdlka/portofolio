@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Check, Copy, Mail, MapPin, Send } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, MapPin, Send } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
-import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/components/BrandIcons";
 import { AnimatedAvatar } from "@/components/AnimatedAvatar";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 interface FormState {
   name: string;
@@ -79,6 +80,18 @@ export function ContactSection() {
     `Halo ${profile.fullName},\n\nNama: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
   )}`;
 
+  const directWhatsAppHref = buildWhatsAppUrl(
+    profile.whatsappNumber,
+    `Halo ${profile.fullName}, saya tertarik untuk berdiskusi mengenai pekerjaan/proyek bersama Anda.`
+  );
+
+  const formWhatsAppHref = buildWhatsAppUrl(
+    profile.whatsappNumber,
+    `Halo ${profile.fullName},\n\nNama: ${form.name}\nEmail: ${form.email}${
+      form.subject ? `\nTopik: ${form.subject}` : ""
+    }\n\n${form.message}`
+  );
+
   return (
     <section
       id="contact"
@@ -102,8 +115,36 @@ export function ContactSection() {
               <AnimatedAvatar variant="contact" size="sm" showCaption />
             </div>
 
+            {/* Direct WhatsApp CTA Card */}
+            {profile.whatsappNumber && (
+              <a
+                href={directWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-7 flex items-center justify-between gap-4 rounded-2xl border border-[#EA580C] bg-[#EA580C] p-5 text-[#FFFFFF] transition-colors duration-200 hover:bg-[#C2410C]"
+              >
+                <div className="flex items-center gap-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFFFFF]/15">
+                    <WhatsAppIcon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#FFFFFF]/80">
+                      Respon Cepat
+                    </p>
+                    <p className="mt-0.5 text-sm font-bold">
+                      Hubungi lewat WhatsApp
+                    </p>
+                    <p className="font-mono text-xs text-[#FFFFFF]/90">
+                      {profile.whatsappNumber}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            )}
+
             {/* Direct Email + Copy Button */}
-            <div className="mt-7 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 transition-colors duration-300 dark:border-[#262626] dark:bg-[#0D0D0D]">
+            <div className="mt-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 transition-colors duration-300 dark:border-[#262626] dark:bg-[#0D0D0D]">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#737373]">
                 Email Langsung
               </p>
@@ -186,9 +227,20 @@ export function ContactSection() {
                     . Validasi berhasil — lanjutkan via aplikasi email atau tulis pesan baru.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    {profile.whatsappNumber && (
+                      <a
+                        href={formWhatsAppHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#EA580C] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#C2410C]"
+                      >
+                        <WhatsAppIcon className="h-4 w-4" />
+                        <span>Kirim via WhatsApp</span>
+                      </a>
+                    )}
                     <a
                       href={mailtoHref}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#EA580C] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#C2410C]"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#EA580C] dark:bg-[#F5F5F5] dark:text-[#000000] dark:hover:bg-[#EA580C] dark:hover:text-[#FFFFFF]"
                     >
                       <Mail className="h-4 w-4" />
                       <span>Kirim via Email App</span>
