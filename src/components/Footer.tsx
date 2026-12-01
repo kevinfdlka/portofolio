@@ -10,7 +10,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
         <div>
           <p className="text-sm font-medium text-[#111111] dark:text-[#F5F5F5]">
-            &copy; {data.footer.copyrightYear} {data.footer.copyrightHolder}. Seluruh hak cipta dilindungi.
+            &copy; {data.footer.copyrightYear} {data.footer.copyrightHolder}. Santai tapi tetap serius soal kualitas.
           </p>
           <p className="mt-1 font-mono text-xs text-[#737373] dark:text-[#A3A3A3]">
             {data.footer.tagline}
@@ -22,7 +22,7 @@ export function Footer() {
             href="#top"
             className="transition-colors hover:text-[#EA580C] dark:hover:text-[#F97316]"
           >
-            Ke atas ↑
+            Balik ke atas ↑
           </a>
         </div>
       </div>

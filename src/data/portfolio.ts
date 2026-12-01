@@ -77,15 +77,14 @@ export const defaultPortfolioData: PortfolioData = {
     brandName: "Kevin.dev",
     fullName: "Kevin Fadlika",
     role: "IT Support, Web Developer & UI Designer",
-    availability: "Terbuka untuk IT Support, Web Developer & UI/Web Design",
+    availability: "Open buat IT Support, Web Dev & UI/Web Design",
     location: "Indonesia",
-    headline:
-      "Membangun Aplikasi Web, Manajemen Sistem & Solusi IT Support yang Rapi dan Andal",
+    headline: "Bikin Web App Rapi, Sistem Jalan Mulus, IT Aman Terkendali.",
     subheadline:
-      "Berfokus pada pengembangan Web App, sistem manajemen internal berbasis web, dukungan operasional IT Support, hingga perancangan desain antarmuka (UI/Web Design) yang bersih dan mudah digunakan.",
+      "Fokus ngembangin aplikasi web, manajemen sistem, bantuin urusan IT Support harian, sampai desain antarmuka biar kerjaan tim gak ribet dan makin sat-set.",
     aboutParagraphs: [
-      "Saya adalah seorang Web Developer, IT Support, sekaligus Desainer Web yang berfokus membangun aplikasi web dan sistem manajemen operasional yang rapi, cepat, serta mudah dipakai tim. Mulai dari perancangan tampilan antarmuka, pengelolaan database, hingga memastikan aplikasi berjalan lancar di lingkungan produksi.",
-      "Selain pengembangan Web App dan sistem administrasi berbasis role, saya juga siap menangani kebutuhan IT Support harian — mulai dari troubleshooting perangkat & jaringan, pemeliharaan sistem internal, hingga pembuatan desain visual dan antarmuka digital untuk mendukung produktivitas bisnis.",
+      "Kenalin, gue Kevin — Web Developer, IT Support, sekaligus tukang desain web yang suka bikin aplikasi dan sistem manajemen jadi rapi, ngebut, dan gampang dipake siapa aja. Mulai dari ngerancang tampilan yang enak dilihat, ngatur database biar gak berantakan, sampai pastiin aplikasinya jalan mulus pas dipakai kerja.",
+      "Selain ngoding Web App dan sistem berbasis role, gue juga siap banget turun tangan buat urusan IT Support — mulai dari beresin kendala laptop/PC & jaringan kantor, jaga sistem tetap aman, sampai bikin desain UI/web biar tampilan digital makin kece dan gak bikin bingung user.",
     ],
     email: "kevin.fadlika@example.com",
     whatsappNumber: "082123125788",
@@ -93,16 +92,16 @@ export const defaultPortfolioData: PortfolioData = {
     linkedinUrl: "https://linkedin.com/in/kevinfdlka",
     highlights: [
       { label: "Fokus Utama", value: "Web App & Sistem" },
-      { label: "Peran Tersedia", value: "IT Support & Dev" },
-      { label: "Keahlian Visual", value: "UI / Web Design" },
-      { label: "Komitmen", value: "Responsif & Rapi" },
+      { label: "Siap Gas Buat", value: "IT Support & Dev" },
+      { label: "Bisa Desain", value: "UI / Web Design" },
+      { label: "Gaya Kerja", value: "Sat-set & Rapi" },
     ],
   },
   skills: [
     {
       id: "backend-db",
       title: "Web App & Manajemen Sistem",
-      subtitle: "Logika aplikasi, pengolahan data & manajemen hak akses",
+      subtitle: "Bikin logika aplikasi, ngolah data & atur hak akses biar gak acak-acakan",
       items: [
         "Next.js (App Router)",
         "Node.js & TypeScript",
@@ -117,7 +116,7 @@ export const defaultPortfolioData: PortfolioData = {
     {
       id: "frontend-ui",
       title: "Frontend & UI / Web Design",
-      subtitle: "Antarmuka modern, responsif, bersih & ramah pengguna",
+      subtitle: "Tampilan bersih, responsif, dan nyaman banget dipake di HP maupun laptop",
       items: [
         "React & Next.js",
         "Tailwind CSS",
@@ -132,7 +131,7 @@ export const defaultPortfolioData: PortfolioData = {
     {
       id: "tools-infra",
       title: "IT Support & Infrastructure",
-      subtitle: "Troubleshooting, pemeliharaan sistem & manajemen jaringan",
+      subtitle: "Beresin kendala perangkat, jaringan kantor, sampai deploy web aman",
       items: [
         "Hardware & Software Support",
         "Windows & Linux Admin",
@@ -148,60 +147,60 @@ export const defaultPortfolioData: PortfolioData = {
   projects: [
     {
       id: "sim-operasional",
-      title: "OpsCore — Sistem Manajemen Operasional & Inventori",
+      title: "OpsCore — Sistem Manajemen Operasional & Stok",
       category: "Manajemen Sistem",
       year: "2026",
       image: "/projects/erp-system.svg",
       problem:
-        "Pencatatan stok barang, pengajuan permintaan internal, dan laporan operasional harian masih dilakukan terpisah di spreadsheet sehingga rawan selisih data dan lambat saat rekap.",
+        "Catetan stok barang, request internal, sampai laporan harian masih mencar-mencar di banyak file Excel. Jadinya sering selisih angka dan bikin pusing tiap mau rekap.",
       solution:
-        "Membangun aplikasi manajemen sistem terpusat berbasis web yang mengelola data inventori, keluar-masuk barang, persetujuan permintaan, serta ekspor laporan bulanan secara otomatis.",
-      impact: "Mempercepat rekap operasional harian hingga 60% & meminimalkan human error.",
+        "Dibikinin satu web manajemen terpusat buat pantau barang keluar-masuk, approval permintaan, sampai download laporan otomatis cuma sekali klik.",
+      impact: "Rekap harian jadi 60% lebih cepet dan drama salah ketik jauh berkurang.",
       techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
       liveUrl: "https://opscore-demo.example.com",
       repoUrl: "https://github.com/kevinfdlka",
     },
     {
       id: "valas-flow",
-      title: "ValasFlow — Manajemen Transaksi & Pencatatan Keuangan",
+      title: "ValasFlow — Web Pencatatan Transaksi & Kas",
       category: "Web App Transaksi",
       year: "2025",
       image: "/projects/valas-flow.svg",
       problem:
-        "Pencatatan transaksi harian multi-mata uang dan perhitungan selisih kurs secara manual menyulitkan staf dalam melakukan rekonsiliasi kas dan menyusun laporan harian.",
+        "Ngitung transaksi multi-mata uang sama ngecek kas harian secara manual rawan banget bikin selisih dan makan waktu pas tutup hari.",
       solution:
-        "Merancang aplikasi web pencatatan transaksi dengan kalkulasi otomatis, riwayat transaksi terfilter, cetak bukti transaksi rapi, dan dashboard ringkasan kas real-time.",
-      impact: "Memproses ratusan transaksi harian dengan pencatatan yang konsisten dan mudah diaudit.",
+        "Dirancangin web transaksi dengan hitungan otomatis, filter riwayat yang gampang dicari, cetak struk rapi, plus ringkasan kas real-time.",
+      impact: "Ratusan transaksi harian kecatat rapi dan gampang dicek kapan aja.",
       techStack: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
       liveUrl: "https://valasflow-demo.example.com",
       repoUrl: "https://github.com/kevinfdlka",
     },
     {
       id: "role-gate",
-      title: "RoleGate — Portal Administrasi Berbasis Role (RBAC)",
+      title: "RoleGate — Portal Admin Berbasis Role (RBAC)",
       category: "Access Control & Ops",
       year: "2025",
       image: "/projects/role-gate.svg",
       problem:
-        "Tim lintas divisi membutuhkan pembagian hak akses menu yang jelas agar data penting hanya dapat diakses dan disetujui oleh pihak yang berwenang.",
+        "Tim beda divisi butuh batasan akses menu yang jelas biar data penting gak sembarangan dibuka atau salah pencet sama pihak yang gak berwenang.",
       solution:
-        "Mengembangkan sistem administrasi berbasis role (Admin, Supervisor, Staff) lengkap dengan pengaturan izin granular, alur approval dokumen, serta log aktivitas pengguna.",
-      impact: "Menjaga kerapian akses data operasional lintas divisi dengan tampilan antarmuka intuitif.",
+        "Bikin sistem admin multi-role (Admin, Supervisor, Staff) dengan pengaturan izin per menu, alur approval berjenjang, dan riwayat aktivitas lengkap.",
+      impact: "Hak akses lintas divisi jadi rapi, aman, dan gampang dipantau.",
       techStack: ["TypeScript", "React", "Laravel", "MySQL", "RBAC"],
       liveUrl: "https://rolegate-demo.example.com",
       repoUrl: "https://github.com/kevinfdlka",
     },
     {
       id: "infra-pulse",
-      title: "InfraPulse — Sistem Helpdesk IT Support & Inventaris Aset",
+      title: "InfraPulse — Helpdesk IT Support & Data Aset",
       category: "IT Support & Asset",
       year: "2024",
       image: "/projects/infra-pulse.svg",
       problem:
-        "Laporan kendala perangkat kantor dan pelacakan aset komputer/jaringan sebelumnya hanya melalui pesan chat sehingga riwayat perbaikan sering tercecer.",
+        "Lapor kendala PC, printer, atau Wi-Fi sebelumnya cuma lewat chat grup, alhasil sering tenggelam dan data perangkat kantor jadi gak ke-track.",
       solution:
-        "Membangun web app ticketing IT Support dan pendataan aset perangkat (PC, printer, router, lisensi) lengkap dengan status penanganan tiket dan riwayat maintenance.",
-      impact: "Mempercepat respon penanganan kendala IT serta menertibkan data inventaris perangkat.",
+        "Dibangunin web ticketing IT Support plus pendataan aset (PC, printer, router, lisensi) lengkap sama status pengerjaan dan riwayat servisnya.",
+      impact: "Penanganan kendala IT jadi lebih cepat ketauan dan aset kantor tertib semua.",
       techStack: ["Next.js", "TypeScript", "PostgreSQL", "IT Support"],
       liveUrl: "https://infrapulse-demo.example.com",
       repoUrl: "https://github.com/kevinfdlka",
@@ -215,10 +214,10 @@ export const defaultPortfolioData: PortfolioData = {
       organization: "Proyek Mandiri & Freelance",
       period: "2023 — Sekarang",
       description:
-        "Merancang dan membangun aplikasi web, dashboard manajemen data, website profil perusahaan, serta desain antarmuka UI yang responsif untuk kebutuhan bisnis.",
+        "Ngerjain berbagai aplikasi web, dashboard manajemen data, website profil bisnis, sampai desain UI yang bersih dan enak dipake di semua ukuran layar.",
       highlights: [
-        "Mengembangkan aplikasi manajemen operasional, inventori, dan administrasi berbasis role",
-        "Mengerjakan desain UI/UX hingga implementasi frontend & backend siap deploy",
+        "Bikin aplikasi manajemen operasional, inventori, dan portal admin berbasis role",
+        "Pegang dari tahap desain tampilan (UI) sampai koding frontend, backend & deploy",
       ],
     },
     {
@@ -228,10 +227,10 @@ export const defaultPortfolioData: PortfolioData = {
       organization: "Operasional & Dukungan Teknis",
       period: "2021 — 2023",
       description:
-        "Menangani troubleshooting hardware/software, instalasi dan pemeliharaan jaringan lokal kantor, backup data rutin, serta pendampingan teknis pengguna.",
+        "Standby beresin kendala hardware/software, ngurus jaringan lokal kantor, backup data rutin, plus bantuin rekan kerja biar gak mentok masalah teknis.",
       highlights: [
-        "Menjaga stabilitas perangkat kerja, printer, jaringan LAN/Wi-Fi, dan sistem harian",
-        "Mendokumentasikan inventaris aset IT dan panduan penggunaan sistem bagi staf",
+        "Jaga PC kerja, printer, jaringan LAN/Wi-Fi, dan sistem harian biar aman terus",
+        "Bikin catatan inventaris aset IT dan panduan simpel buat staf non-teknis",
       ],
     },
     {
@@ -241,7 +240,7 @@ export const defaultPortfolioData: PortfolioData = {
       organization: "Sertifikasi Kompetensi Web",
       period: "2025",
       description:
-        "Pendalaman pengembangan aplikasi web modern menggunakan React, Next.js, TypeScript, manajemen database, dan praktik desain antarmuka responsif.",
+        "Upgrade skill bikin aplikasi web modern pakai React, Next.js, TypeScript, manajemen database, dan desain antarmuka yang responsif.",
     },
     {
       id: "cert-2",
@@ -250,13 +249,13 @@ export const defaultPortfolioData: PortfolioData = {
       organization: "Sertifikasi Infrastruktur & Support",
       period: "2023",
       description:
-        "Penguasaan diagnosa perangkat keras/lunak, administrasi sistem operasi, konfigurasi jaringan dasar, dan manajemen keamanan operasional.",
+        "Bekal diagnosa hardware/software, administrasi OS, setting jaringan dasar, dan praktik keamanan operasional harian.",
     },
   ],
   biodata: {
     photo: "/profile-placeholder.svg",
     summary:
-      "Siap berkontribusi secara penuh waktu (full-time), kontrak, maupun proyek lepas untuk posisi IT Support, Web Developer, dan UI/Web Designer. Terbiasa belajar cepat, komunikatif dengan tim non-teknis, dan teliti terhadap detail tampilan maupun fungsi sistem.",
+      "Siap gabung full-time, kontrak, atau proyek lepas buat posisi IT Support, Web Developer, Manajemen Sistem, sampai UI/Web Designer. Gampang adaptasi, enak diajak diskusi bareng tim non-teknis, dan detail banget soal kerapian sistem maupun tampilan.",
     openToRoles: [
       "IT Support",
       "Web Developer",
@@ -267,7 +266,7 @@ export const defaultPortfolioData: PortfolioData = {
       { label: "Nama Lengkap", value: "Kevin Fadlika" },
       { label: "Domisili", value: "Indonesia" },
       { label: "Fokus Bidang", value: "Web App, Manajemen Sistem, IT Support & Design" },
-      { label: "Bahasa", value: "Bahasa Indonesia (Aktif), English (Teknis)" },
+      { label: "Bahasa", value: "Indonesia (Aktif), English (Teknis)" },
       { label: "Ketersediaan", value: "Full-time / Remote / Onsite / Freelance" },
     ],
     education: [
@@ -276,20 +275,20 @@ export const defaultPortfolioData: PortfolioData = {
         institution: "Universitas / Institusi Pendidikan Anda",
         degree: "Teknik Informatika / Sistem Informasi",
         period: "2020 — 2024",
-        note: "Fokus pada rekayasa perangkat lunak, pemrograman web, manajemen basis data, dan jaringan komputer.",
+        note: "Fokus belajar ngoding web, manajemen database, rekayasa perangkat lunak, dan jaringan komputer.",
       },
       {
         id: "edu-2",
         institution: "SMA / SMK Anda",
         degree: "Teknik Komputer & Jaringan / IPA",
         period: "2017 — 2020",
-        note: "Dasar perakitan perangkat, troubleshooting sistem operasi, dan desain grafis.",
+        note: "Belajar rakit & benerin perangkat, instalasi OS, jaringan dasar, dan desain grafis.",
       },
     ],
   },
   footer: {
     copyrightHolder: "Kevin Fadlika",
     copyrightYear: "2026",
-    tagline: "Dibangun dengan Next.js, TypeScript & Tailwind CSS.",
+    tagline: "Diracik pakai Next.js, TypeScript & Tailwind CSS — ringan, ngebut, anti lemot.",
   },
 };

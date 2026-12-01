@@ -11,7 +11,7 @@ export function BiodataSection() {
   const { biodata, profile } = data;
   const whatsappHref = buildWhatsAppUrl(
     profile.whatsappNumber,
-    `Halo ${profile.fullName}, saya ingin menghubungi Anda dari website portofolio.`
+    `Halo ${profile.fullName}! Habis liat profilmu di web portofolio nih, boleh ngobrol?`
   );
 
   const isDataOrExternal =
@@ -28,13 +28,13 @@ export function BiodataSection() {
         {/* Section Heading */}
         <div className="mb-12 max-w-2xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#EA580C]">
-            06 / Data Diri & Riwayat
+            06 / Profil & Riwayat
           </p>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F5F5F5]">
-            Profil Singkat & Latar Belakang
+            Biar Makin Kenal
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#525252] sm:text-base dark:text-[#A3A3A3]">
-            Ringkasan data diri, ketersediaan peran, dan riwayat pendidikan.
+            Info singkat soal gue, posisi yang lagi dicari, plus riwayat pendidikan.
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export function BiodataSection() {
 
               <div className="p-5">
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#737373]">
-                  Terbuka Untuk Posisi
+                  Siap Gas Buat Posisi
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {biodata.openToRoles.map((role) => (
@@ -95,7 +95,7 @@ export function BiodataSection() {
                   <UserCheck className="h-4 w-4" />
                 </span>
                 <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Data Diri & Ketersediaan
+                  Info Singkat
                 </h3>
               </div>
 

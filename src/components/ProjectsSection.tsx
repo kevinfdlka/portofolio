@@ -27,13 +27,13 @@ export function ProjectsSection() {
         <div className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#EA580C]">
-              03 / Featured Projects
+              03 / Karya Pilihan
             </p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F5F5F5]">
-              Studi Kasus & Sistem Produksi
+              Proyek yang Pernah Digarap
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base dark:text-[#A3A3A3]">
-              Implementasi nyata aplikasi web, manajemen sistem operasional, kontrol akses berbasis role, hingga sistem helpdesk IT Support.
+              Beberapa contoh web app, manajemen sistem, kontrol akses role, sampai helpdesk IT Support yang dibikin biar kerjaan makin enteng.
             </p>
           </div>
 
@@ -105,7 +105,7 @@ export function ProjectsSection() {
                     <div className="mt-5 grid gap-4 border-y border-[#E5E5E5] py-5 sm:grid-cols-2 dark:border-[#262626]">
                       <div>
                         <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#737373]">
-                          Masalah
+                          Tantangan
                         </p>
                         <p className="mt-1.5 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
                           {project.problem}
@@ -149,7 +149,7 @@ export function ProjectsSection() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors duration-200 hover:bg-[#EA580C] dark:bg-[#F5F5F5] dark:text-[#000000] dark:hover:bg-[#EA580C] dark:hover:text-[#FFFFFF]"
                     >
-                      <span>Live Demo</span>
+                      <span>Liat Demo</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                     <a
@@ -159,7 +159,7 @@ export function ProjectsSection() {
                       className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2.5 text-xs font-semibold text-[#111111] transition-colors duration-200 hover:border-[#111111] dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:hover:border-[#F5F5F5]"
                     >
                       <Code2 className="h-3.5 w-3.5" />
-                      <span>Source Code</span>
+                      <span>Intip Kode</span>
                     </a>
                   </div>
                 </div>

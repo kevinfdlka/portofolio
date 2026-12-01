@@ -37,14 +37,14 @@ export function ContactSection() {
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (form.name.trim().length < 2) {
-      next.name = "Nama minimal 2 karakter.";
+      next.name = "Isi nama minimal 2 huruf dulu ya.";
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(form.email.trim())) {
-      next.email = "Masukkan alamat email yang valid.";
+      next.email = "Format email-nya belum pas nih, coba cek lagi.";
     }
     if (form.message.trim().length < 10) {
-      next.message = "Pesan minimal 10 karakter agar konteks proyek jelas.";
+      next.message = "Ceritain dikit lagi dong, minimal 10 karakter biar kebayang.";
     }
     return next;
   };
@@ -82,7 +82,7 @@ export function ContactSection() {
 
   const directWhatsAppHref = buildWhatsAppUrl(
     profile.whatsappNumber,
-    `Halo ${profile.fullName}, saya tertarik untuk berdiskusi mengenai pekerjaan/proyek bersama Anda.`
+    `Halo ${profile.fullName}! Mau ngobrol dong soal kerjaan / proyek IT atau Web nih.`
   );
 
   const formWhatsAppHref = buildWhatsAppUrl(
@@ -102,13 +102,13 @@ export function ContactSection() {
           {/* Left Column */}
           <div className="lg:col-span-5">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#EA580C]">
-              05 / Contact
+              05 / Ngobrol Yuk
             </p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F5F5F5]">
-              Mari diskusikan kebutuhan sistem Anda
+              Lagi butuh bantuan IT atau mau bikin web? Chat aja!
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base dark:text-[#A3A3A3]">
-              Terbuka untuk kesempatan kerja maupun proyek di bidang IT Support, Web Developer, Manajemen Sistem, serta UI/Web Design.
+              Gak usah sungkan — mau tanya soal lowongan IT Support, bikin Web App, manajemen sistem, atau desain UI, langsung sapa aja lewat WA atau form di samping.
             </p>
 
             <div className="mt-6">
@@ -129,10 +129,10 @@ export function ContactSection() {
                   </span>
                   <div>
                     <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#FFFFFF]/80">
-                      Respon Cepat
+                      Fast Respon
                     </p>
                     <p className="mt-0.5 text-sm font-bold">
-                      Hubungi lewat WhatsApp
+                      Langsung Chat di WhatsApp
                     </p>
                     <p className="font-mono text-xs text-[#FFFFFF]/90">
                       {profile.whatsappNumber}
@@ -146,7 +146,7 @@ export function ContactSection() {
             {/* Direct Email + Copy Button */}
             <div className="mt-4 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5 transition-colors duration-300 dark:border-[#262626] dark:bg-[#0D0D0D]">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#737373]">
-                Email Langsung
+                Atau Kirim Email
               </p>
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3">
                 <a
@@ -169,7 +169,7 @@ export function ContactSection() {
                   {copied ? (
                     <>
                       <Check className="h-3.5 w-3.5" />
-                      <span>Tersalin!</span>
+                      <span>Udah Kesalin!</span>
                     </>
                   ) : (
                     <>
@@ -217,14 +217,14 @@ export function ContactSection() {
                     <Check className="h-6 w-6" />
                   </div>
                   <h3 className="mt-4 text-lg font-bold text-[#111111] dark:text-[#F5F5F5]">
-                    Pesan Siap Dikirim!
+                    Sip, Pesan Siap Meluncur!
                   </h3>
                   <p className="mx-auto mt-2 max-w-md text-sm text-[#525252] dark:text-[#A3A3A3]">
-                    Terima kasih,{" "}
+                    Makasih ya,{" "}
                     <span className="font-semibold text-[#111111] dark:text-[#F5F5F5]">
                       {form.name}
                     </span>
-                    . Validasi berhasil — lanjutkan via aplikasi email atau tulis pesan baru.
+                    ! Tinggal pilih mau kirim lewat WhatsApp biar cepet dibales, atau lewat Email.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     {profile.whatsappNumber && (
@@ -243,7 +243,7 @@ export function ContactSection() {
                       className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#EA580C] dark:bg-[#F5F5F5] dark:text-[#000000] dark:hover:bg-[#EA580C] dark:hover:text-[#FFFFFF]"
                     >
                       <Mail className="h-4 w-4" />
-                      <span>Kirim via Email App</span>
+                      <span>Kirim via Email</span>
                     </a>
                     <button
                       type="button"
@@ -253,7 +253,7 @@ export function ContactSection() {
                       }}
                       className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-5 py-2.5 text-sm font-semibold text-[#111111] transition-colors hover:border-[#111111] dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:hover:border-[#F5F5F5]"
                     >
-                      Tulis Pesan Baru
+                      Tulis Lagi
                     </button>
                   </div>
                 </div>
@@ -265,7 +265,7 @@ export function ContactSection() {
                         htmlFor="contact-name"
                         className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]"
                       >
-                        Nama Lengkap <span className="text-[#EA580C]">*</span>
+                        Nama Kamu <span className="text-[#EA580C]">*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -276,7 +276,7 @@ export function ContactSection() {
                           if (errors.name)
                             setErrors((prev) => ({ ...prev, name: undefined }));
                         }}
-                        placeholder="Budi Santoso"
+                        placeholder="Misal: Budi"
                         className={`w-full rounded-xl border bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#A3A3A3] focus:outline-none dark:bg-[#141414] dark:text-[#F5F5F5] dark:placeholder:text-[#525252] ${
                           errors.name
                             ? "border-[#DC2626]"
@@ -295,7 +295,7 @@ export function ContactSection() {
                         htmlFor="contact-email"
                         className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]"
                       >
-                        Alamat Email <span className="text-[#EA580C]">*</span>
+                        Email Kamu <span className="text-[#EA580C]">*</span>
                       </label>
                       <input
                         id="contact-email"
@@ -306,7 +306,7 @@ export function ContactSection() {
                           if (errors.email)
                             setErrors((prev) => ({ ...prev, email: undefined }));
                         }}
-                        placeholder="budi@perusahaan.co.id"
+                        placeholder="budi@email.com"
                         className={`w-full rounded-xl border bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#A3A3A3] focus:outline-none dark:bg-[#141414] dark:text-[#F5F5F5] dark:placeholder:text-[#525252] ${
                           errors.email
                             ? "border-[#DC2626]"
@@ -326,7 +326,7 @@ export function ContactSection() {
                       htmlFor="contact-subject"
                       className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]"
                     >
-                      Topik / Jenis Proyek
+                      Mau Bahas Apa Nih?
                     </label>
                     <input
                       id="contact-subject"
@@ -335,7 +335,7 @@ export function ContactSection() {
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, subject: e.target.value }))
                       }
-                      placeholder="Contoh: Lowongan IT Support / Pembuatan Web App / UI Design"
+                      placeholder="Misal: Lagi cari IT Support / Mau bikin Web App / Desain UI"
                       className="w-full rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#A3A3A3] focus:border-[#EA580C] focus:outline-none dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:placeholder:text-[#525252] dark:focus:border-[#EA580C]"
                     />
                   </div>
@@ -345,7 +345,7 @@ export function ContactSection() {
                       htmlFor="contact-message"
                       className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]"
                     >
-                      Detail Pesan <span className="text-[#EA580C]">*</span>
+                      Ceritain Detailnya <span className="text-[#EA580C]">*</span>
                     </label>
                     <textarea
                       id="contact-message"
@@ -356,7 +356,7 @@ export function ContactSection() {
                         if (errors.message)
                           setErrors((prev) => ({ ...prev, message: undefined }));
                       }}
-                      placeholder="Ceritakan singkat kebutuhan sistem, target waktu, atau tantangan teknis yang ingin diselesaikan..."
+                      placeholder="Tulis santai aja — lagi butuh sistem apa, deadline kapan, atau ada kendala apa yang mau diberesin bareng..."
                       className={`w-full resize-y rounded-xl border bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#A3A3A3] focus:outline-none dark:bg-[#141414] dark:text-[#F5F5F5] dark:placeholder:text-[#525252] ${
                         errors.message
                           ? "border-[#DC2626]"
@@ -375,7 +375,7 @@ export function ContactSection() {
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition-colors duration-200 hover:bg-[#EA580C] sm:w-auto dark:bg-[#F5F5F5] dark:text-[#000000] dark:hover:bg-[#EA580C] dark:hover:text-[#FFFFFF]"
                   >
                     <Send className="h-4 w-4" />
-                    <span>Kirim Pesan</span>
+                    <span>Gas Kirim Pesan</span>
                   </button>
                 </form>
               )}

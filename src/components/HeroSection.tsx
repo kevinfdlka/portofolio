@@ -11,7 +11,7 @@ export function HeroSection() {
   const { profile } = data;
   const whatsappHref = buildWhatsAppUrl(
     profile.whatsappNumber,
-    `Halo ${profile.fullName}, saya melihat portofolio Anda dan ingin berdiskusi.`
+    `Halo ${profile.fullName}! Habis liat web portofoliomu nih, boleh ngobrol sebentar?`
   );
 
   return (
@@ -55,7 +55,7 @@ export function HeroSection() {
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition-colors duration-200 hover:bg-[#EA580C] dark:bg-[#F5F5F5] dark:text-[#000000] dark:hover:bg-[#EA580C] dark:hover:text-[#FFFFFF]"
               >
-                <span>Lihat Proyek</span>
+                <span>Cek Karya</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
 
@@ -64,7 +64,7 @@ export function HeroSection() {
                 className="inline-flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-5 py-3 text-sm font-semibold text-[#111111] transition-colors duration-200 hover:border-[#111111] dark:border-[#262626] dark:bg-[#0D0D0D] dark:text-[#F5F5F5] dark:hover:border-[#F5F5F5]"
               >
                 <Mail className="h-4 w-4" />
-                <span>Hubungi Saya</span>
+                <span>Ngobrol Yuk</span>
               </a>
 
               <div className="flex items-center gap-2 sm:ml-2">

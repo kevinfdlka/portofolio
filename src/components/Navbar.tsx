@@ -6,12 +6,12 @@ import { usePortfolio } from "@/context/PortfolioContext";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
-  { label: "Biodata", href: "#biodata" },
+  { label: "Kenalan", href: "#about" },
+  { label: "Skill", href: "#skills" },
+  { label: "Karya", href: "#projects" },
+  { label: "Pengalaman", href: "#experience" },
+  { label: "Ngobrol", href: "#contact" },
+  { label: "Profil", href: "#biodata" },
 ];
 
 export function Navbar() {

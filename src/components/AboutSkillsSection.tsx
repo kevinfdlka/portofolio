@@ -22,10 +22,10 @@ export function AboutSkillsSection() {
           <div className="flex flex-col justify-between gap-6 lg:col-span-4">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#EA580C]">
-                01 / About
+                01 / Kenalan Dulu
               </p>
               <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F5F5F5]">
-                Fokus pada ketahanan sistem & efisiensi bisnis
+                Kerja rapi, sistem aman, tampilan tetap asik
               </h2>
             </div>
 
@@ -51,13 +51,13 @@ export function AboutSkillsSection() {
         <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#EA580C]">
-              02 / Core Tech Stack
+              02 / Senjata Andalan
             </p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F5F5F5]">
-              Keahlian Teknis & Infrastruktur
+              Skill Teknis & Tools Harian
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base dark:text-[#A3A3A3]">
-              Stack pilihan untuk membangun sistem produksi yang cepat, terukur, dan mudah dirawat jangka panjang.
+              Stack yang biasa gue pake buat bikin aplikasi ngebut, desain rapi, dan sistem kantor jalan terus tanpa drama.
             </p>
           </div>
 

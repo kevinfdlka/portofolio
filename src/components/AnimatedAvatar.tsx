@@ -33,33 +33,33 @@ const VARIANT_META: Record<
   { caption: string; hoverCaption: string; ariaLabel: string }
 > = {
   hero: {
-    caption: "Halo, siap membangun sistem!",
-    hoverCaption: "Salam kenal — mari kolaborasi",
+    caption: "Halo! Siap gas bikin sistem",
+    hoverCaption: "Yuk kenalan, santai aja!",
     ariaLabel: "Avatar karakter sedang melambai menyapa",
   },
   about: {
-    caption: "Kopi + arsitektur bersih",
-    hoverCaption: "Fokus pada solusi jangka panjang",
+    caption: "Kopi jalan, koding aman",
+    hoverCaption: "Anti ribet, yang penting beres",
     ariaLabel: "Avatar karakter memegang kopi dan laptop",
   },
   skills: {
-    caption: "Mode rekayasa sistem",
-    hoverCaption: "Full-stack & infrastruktur siap",
+    caption: "Mode ngoprek aktif",
+    hoverCaption: "Web, IT Support & Design? Gas!",
     ariaLabel: "Avatar karakter berkacamata dengan ikon gear",
   },
   projects: {
-    caption: "Studi kasus produksi",
-    hoverCaption: "Dibangun untuk trafik & data nyata",
+    caption: "Ini hasil ngulik kemarin",
+    hoverCaption: "Bukan pajangan, siap pakai",
     ariaLabel: "Avatar karakter mempresentasikan antarmuka proyek",
   },
   experience: {
-    caption: "Rekam jejak & sertifikasi",
-    hoverCaption: "Teruji di lingkungan enterprise",
+    caption: "Jejak perjalanan sejauh ini",
+    hoverCaption: "Udah biasa pegang sistem nyata",
     ariaLabel: "Avatar karakter dengan lencana pencapaian dan grafik naik",
   },
   contact: {
-    caption: "Kirim pesan kapan saja",
-    hoverCaption: "Respon cepat via email",
+    caption: "Chat aja, gak usah sungkan",
+    hoverCaption: "Fast respon lewat WA!",
     ariaLabel: "Avatar karakter memegang pesawat kertas pesan",
   },
 };

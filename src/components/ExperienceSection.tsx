@@ -23,13 +23,13 @@ export function ExperienceSection() {
       <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div className="max-w-xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#EA580C]">
-            04 / Experience & Certifications
+            04 / Jejak & Sertifikasi
           </p>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F5F5F5]">
-            Pengalaman Kerja & Sertifikasi
+            Pengalaman & Bekal Ilmu
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base dark:text-[#A3A3A3]">
-            Rekam jejak pengembangan aplikasi enterprise serta validasi kompetensi teknis.
+            Cerita singkat kerjaan yang pernah gue pegang plus sertifikasi buat makin matengin skill.
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export function ExperienceSection() {
             {(
               [
                 { id: "all", label: "Semua" },
-                { id: "experience", label: "Pengalaman" },
+                { id: "experience", label: "Kerjaan" },
                 { id: "certification", label: "Sertifikasi" },
               ] as const
             ).map((tab) => (
