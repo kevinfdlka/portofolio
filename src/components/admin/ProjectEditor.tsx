@@ -26,8 +26,10 @@ function createEmptyProject(): ProjectItem {
     category: "Web Application",
     year: String(new Date().getFullYear()),
     image: "/projects/erp-system.svg",
-    problem: "Ringkas permasalahan bisnis utama yang melatarbelakangi proyek ini.",
-    solution: "Jelaskan solusi teknis dan arsitektur yang diterapkan untuk menyelesaikannya.",
+    problem:
+      "Ringkas permasalahan bisnis utama yang melatarbelakangi proyek ini.",
+    solution:
+      "Jelaskan solusi teknis dan arsitektur yang diterapkan untuk menyelesaikannya.",
     impact: "",
     techStack: ["Next.js", "TypeScript", "PostgreSQL"],
     liveUrl: "https://example.com",
@@ -99,18 +101,21 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
     if (file) void processFile(file);
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2 text-sm text-[#111111] focus:border-[#EA580C] focus:outline-none dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:focus:border-[#EA580C]";
+
   return (
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left List */}
       <div className="space-y-3 lg:col-span-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5]">
             Daftar Proyek ({projects.length})
           </h3>
           <button
             type="button"
             onClick={handleAddProject}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#EA580C] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#C2410C]"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Tambah</span>
@@ -123,10 +128,10 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
             return (
               <div
                 key={project.id}
-                className={`rounded-xl border p-3 transition-colors ${
+                className={`rounded-xl border p-3.5 transition-colors duration-200 ${
                   active
-                    ? "border-indigo-500 bg-indigo-50/70 dark:border-indigo-500/70 dark:bg-indigo-950/30"
-                    : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700"
+                    ? "border-[#EA580C] bg-[#FFFFFF] dark:border-[#EA580C] dark:bg-[#141414]"
+                    : "border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#111111] dark:border-[#262626] dark:bg-[#0D0D0D] dark:hover:border-[#525252]"
                 }`}
               >
                 <button
@@ -138,21 +143,21 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
                   }}
                   className="w-full text-left"
                 >
-                  <p className="line-clamp-1 text-sm font-semibold text-slate-900 dark:text-white">
+                  <p className="line-clamp-1 text-sm font-semibold text-[#111111] dark:text-[#F5F5F5]">
                     {project.title || "Tanpa Judul"}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                    {project.category} • {project.year}
+                  <p className="mt-0.5 font-mono text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+                    {project.category} / {project.year}
                   </p>
                 </button>
 
-                <div className="mt-2.5 flex items-center justify-end gap-1 border-t border-slate-200/70 pt-2 dark:border-slate-800/70">
+                <div className="mt-2.5 flex items-center justify-end gap-1 border-t border-[#E5E5E5] pt-2 dark:border-[#262626]">
                   <button
                     type="button"
                     disabled={idx === 0}
                     onClick={() => handleMove(idx, -1)}
                     aria-label="Naikkan urutan proyek"
-                    className="rounded-md p-1 text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 disabled:opacity-30 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                    className="rounded-md p-1 text-[#737373] hover:bg-[#F5F5F5] hover:text-[#111111] disabled:opacity-30 dark:text-[#A3A3A3] dark:hover:bg-[#141414] dark:hover:text-[#F5F5F5]"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -161,7 +166,7 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
                     disabled={idx === projects.length - 1}
                     onClick={() => handleMove(idx, 1)}
                     aria-label="Turunkan urutan proyek"
-                    className="rounded-md p-1 text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 disabled:opacity-30 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                    className="rounded-md p-1 text-[#737373] hover:bg-[#F5F5F5] hover:text-[#111111] disabled:opacity-30 dark:text-[#A3A3A3] dark:hover:bg-[#141414] dark:hover:text-[#F5F5F5]"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -169,7 +174,7 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
                     type="button"
                     onClick={() => handleDeleteProject(project.id)}
                     aria-label="Hapus proyek"
-                    className="rounded-md p-1 text-rose-500 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
+                    className="rounded-md p-1 text-[#DC2626] hover:bg-[#DC2626]/10"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -183,31 +188,30 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
       {/* Right Editor */}
       <div className="lg:col-span-8">
         {!selectedProject ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900/40">
-            <ImagePlus className="h-8 w-8 text-slate-400" />
-            <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D4D4D4] bg-[#FFFFFF] p-12 text-center dark:border-[#262626] dark:bg-[#0D0D0D]">
+            <ImagePlus className="h-8 w-8 text-[#737373]" />
+            <p className="mt-3 text-sm font-medium text-[#525252] dark:text-[#A3A3A3]">
               Belum ada proyek dipilih
             </p>
             <button
               type="button"
               onClick={handleAddProject}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#EA580C] px-4 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#C2410C]"
             >
               <Plus className="h-4 w-4" />
               <span>Buat Proyek Pertama</span>
             </button>
           </div>
         ) : (
-          <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60">
+          <div className="space-y-5 rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 transition-colors duration-300 dark:border-[#262626] dark:bg-[#0D0D0D]">
             {/* Image Upload Section */}
             <div>
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <label className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
                 Gambar / Screenshot Proyek
               </label>
 
               <div className="grid gap-4 sm:grid-cols-12">
-                {/* Preview */}
-                <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-slate-200 bg-slate-900 sm:col-span-6 dark:border-slate-700">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#0D0D0D] sm:col-span-6 dark:border-[#262626]">
                   {selectedProject.image ? (
                     <>
                       <Image
@@ -224,13 +228,13 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
                         type="button"
                         onClick={() => updateSelected({ image: "" })}
                         aria-label="Hapus gambar proyek"
-                        className="absolute top-2 right-2 rounded-lg bg-slate-950/75 p-1.5 text-white hover:bg-rose-600"
+                        className="absolute top-2 right-2 rounded-lg bg-[#000000]/80 p-1.5 text-[#FFFFFF] hover:bg-[#DC2626]"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
                     </>
                   ) : (
-                    <div className="flex h-full items-center justify-center text-xs text-slate-400">
+                    <div className="flex h-full items-center justify-center font-mono text-xs text-[#737373]">
                       Tidak ada gambar
                     </div>
                   )}
@@ -247,16 +251,16 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
                   onClick={() => fileInputRef.current?.click()}
                   className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-4 text-center transition-colors sm:col-span-6 ${
                     isDragging
-                      ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/30"
-                      : "border-slate-300 bg-slate-50 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950/50 dark:hover:border-indigo-500/60"
+                      ? "border-[#EA580C] bg-[#EA580C]/5"
+                      : "border-[#D4D4D4] bg-[#FAFAFA] hover:border-[#EA580C] dark:border-[#262626] dark:bg-[#141414] dark:hover:border-[#EA580C]"
                   }`}
                 >
-                  <UploadCloud className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
-                  <p className="mt-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <UploadCloud className="h-6 w-6 text-[#EA580C]" />
+                  <p className="mt-2 text-xs font-semibold text-[#111111] dark:text-[#F5F5F5]">
                     Klik atau seret gambar ke sini
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                    PNG, JPG, WebP, atau SVG (otomatis dikompresi ringan)
+                  <p className="mt-1 font-mono text-[10px] text-[#737373]">
+                    PNG, JPG, WebP, SVG (kompresi otomatis)
                   </p>
                   <input
                     ref={fileInputRef}
@@ -273,18 +277,18 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
               </div>
 
               {uploadStatus && (
-                <p className="mt-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                <p className="mt-2 font-mono text-xs font-medium text-[#EA580C]">
                   {uploadStatus}
                 </p>
               )}
               {uploadError && (
-                <p className="mt-2 text-xs font-medium text-rose-500">
+                <p className="mt-2 text-xs font-medium text-[#DC2626]">
                   {uploadError}
                 </p>
               )}
 
               <div className="mt-3">
-                <label className="mb-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <label className="mb-1 block font-mono text-[10px] text-[#737373]">
                   Atau masukkan path lokal / URL gambar secara manual:
                 </label>
                 <input
@@ -297,7 +301,7 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
                   disabled={selectedProject.image.startsWith("data:")}
                   onChange={(e) => updateSelected({ image: e.target.value })}
                   placeholder="/projects/erp-system.svg atau https://..."
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className="w-full rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2 font-mono text-xs text-[#111111] disabled:opacity-60 dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5]"
                 />
               </div>
             </div>
@@ -305,66 +309,66 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
             {/* Project Fields */}
             <div className="grid gap-4 sm:grid-cols-12">
               <div className="sm:col-span-6">
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Judul Proyek
                 </label>
                 <input
                   type="text"
                   value={selectedProject.title}
                   onChange={(e) => updateSelected({ title: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className={inputClass}
                 />
               </div>
               <div className="sm:col-span-4">
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Kategori
                 </label>
                 <input
                   type="text"
                   value={selectedProject.category}
                   onChange={(e) => updateSelected({ category: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className={inputClass}
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Tahun
                 </label>
                 <input
                   type="text"
                   value={selectedProject.year}
                   onChange={(e) => updateSelected({ year: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className={inputClass}
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Ringkasan Masalah
               </label>
               <textarea
                 rows={3}
                 value={selectedProject.problem}
                 onChange={(e) => updateSelected({ problem: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Ringkasan Solusi
               </label>
               <textarea
                 rows={3}
                 value={selectedProject.solution}
                 onChange={(e) => updateSelected({ solution: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Dampak / Hasil Terukur (Opsional)
               </label>
               <input
@@ -372,12 +376,12 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
                 value={selectedProject.impact ?? ""}
                 onChange={(e) => updateSelected({ impact: e.target.value })}
                 placeholder="Contoh: Memangkas waktu proses hingga 50%"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Tech Stack (pisahkan dengan koma)
               </label>
               <input
@@ -392,31 +396,31 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
                   })
                 }
                 placeholder="Next.js, TypeScript, PostgreSQL, Docker"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className={inputClass}
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   URL Live Demo
                 </label>
                 <input
                   type="url"
                   value={selectedProject.liveUrl}
                   onChange={(e) => updateSelected({ liveUrl: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   URL Source Code
                 </label>
                 <input
                   type="url"
                   value={selectedProject.repoUrl}
                   onChange={(e) => updateSelected({ repoUrl: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className={inputClass}
                 />
               </div>
             </div>

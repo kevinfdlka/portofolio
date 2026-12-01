@@ -32,12 +32,12 @@ function subscribe(listener: () => void) {
 }
 
 function getClientSnapshot(): Theme {
-  if (typeof document === "undefined") return "dark";
+  if (typeof document === "undefined") return "light";
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 function getServerSnapshot(): Theme {
-  return "dark";
+  return "light";
 }
 
 function applyThemeToDom(theme: Theme) {

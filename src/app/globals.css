@@ -3,8 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
@@ -20,5 +20,5 @@ html {
 
 body {
   font-family: var(--font-sans);
-  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:bg-indigo-400/25 dark:selection:text-indigo-200;
+  @apply bg-[#FAFAFA] text-[#111111] dark:bg-[#000000] dark:text-[#F5F5F5] antialiased transition-colors duration-300 selection:bg-[#EA580C]/20 selection:text-[#EA580C];
 }

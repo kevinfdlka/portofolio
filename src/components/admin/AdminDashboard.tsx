@@ -11,24 +11,22 @@ import {
   FolderKanban,
   Lock,
   LogOut,
-  Moon,
   Plus,
   RotateCcw,
   Save,
   ShieldCheck,
-  Sun,
   Trash2,
   Upload,
   User,
 } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
-import { useTheme } from "@/context/ThemeContext";
 import type { PortfolioData, TimelineItem } from "@/data/portfolio";
 import {
   generatePortfolioTsFile,
   triggerFileDownload,
 } from "@/lib/storage";
 import { ProjectEditor } from "@/components/admin/ProjectEditor";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 type AdminTab = "projects" | "profile" | "skills" | "timeline" | "publish";
 
@@ -69,7 +67,6 @@ function setSessionAuth(unlocked: boolean) {
 
 export function AdminDashboard() {
   const { data, isCustomized, updatePortfolio, resetPortfolio } = usePortfolio();
-  const { theme, toggleTheme } = useTheme();
 
   const unlocked = useSyncExternalStore(
     subscribeAuth,
@@ -86,7 +83,6 @@ export function AdminDashboard() {
   const [importError, setImportError] = useState("");
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Sinkronkan draft saat pertama kali data terhidrasi & user belum mulai mengedit
   const activeDraft = dirty ? draft : data;
 
   const updateDraft = (updater: (prev: PortfolioData) => PortfolioData) => {
@@ -161,27 +157,30 @@ export function AdminDashboard() {
     }
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2 text-sm text-[#111111] focus:border-[#EA580C] focus:outline-none dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:focus:border-[#EA580C]";
+
   if (!unlocked) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAFAFA] px-4 transition-colors duration-300 dark:bg-[#000000]">
+        <div className="w-full max-w-md rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-8 transition-colors duration-300 dark:border-[#262626] dark:bg-[#0D0D0D]">
           <div className="flex items-center justify-between">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EA580C] text-[#FFFFFF]">
               <Lock className="h-5 w-5" />
             </div>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#525252] hover:text-[#EA580C] dark:text-[#A3A3A3] dark:hover:text-[#F97316]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Kembali ke Portofolio</span>
+              <span>Kembali</span>
             </Link>
           </div>
 
-          <h1 className="mt-5 text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="mt-5 text-xl font-bold text-[#111111] dark:text-[#F5F5F5]">
             Panel Admin Portofolio
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1.5 text-sm text-[#525252] dark:text-[#A3A3A3]">
             Masukkan passcode untuk mengunggah gambar proyek dan memperbarui informasi portofolio Anda.
           </p>
 
@@ -189,7 +188,7 @@ export function AdminDashboard() {
             <div>
               <label
                 htmlFor="admin-passcode"
-                className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]"
               >
                 Passcode Admin
               </label>
@@ -200,29 +199,29 @@ export function AdminDashboard() {
                 onChange={(e) => setPasscodeInput(e.target.value)}
                 placeholder="Masukkan passcode..."
                 autoFocus
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className="w-full rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#EA580C] focus:outline-none dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5]"
               />
               {authError && (
-                <p className="mt-1.5 text-xs text-rose-500">{authError}</p>
+                <p className="mt-1.5 text-xs text-[#DC2626]">{authError}</p>
               )}
             </div>
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#EA580C] dark:bg-[#F5F5F5] dark:text-[#000000] dark:hover:bg-[#EA580C] dark:hover:text-[#FFFFFF]"
             >
               <ShieldCheck className="h-4 w-4" />
               <span>Masuk ke Panel Admin</span>
             </button>
           </form>
 
-          <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-            <p className="font-semibold text-slate-800 dark:text-slate-200">
+          <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5 text-xs text-[#525252] dark:border-[#262626] dark:bg-[#141414] dark:text-[#A3A3A3]">
+            <p className="font-semibold text-[#111111] dark:text-[#F5F5F5]">
               Info Akses Default:
             </p>
             <p className="mt-1">
               Passcode bawaan adalah{" "}
-              <code className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-slate-900 dark:bg-slate-800 dark:text-indigo-300">
+              <code className="rounded bg-[#E5E5E5] px-1.5 py-0.5 font-mono text-[#111111] dark:bg-[#262626] dark:text-[#EA580C]">
                 admin123
               </code>
               . Untuk mengganti passcode di Vercel, tambahkan Environment Variable{" "}
@@ -235,27 +234,27 @@ export function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen bg-[#FAFAFA] transition-colors duration-300 dark:bg-[#000000]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
+      <header className="sticky top-0 z-40 border-b border-[#E5E5E5] bg-[#FFFFFF]/90 backdrop-blur-md transition-colors duration-300 dark:border-[#262626] dark:bg-[#000000]/90">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-indigo-400"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-1.5 font-mono text-xs font-semibold text-[#111111] hover:border-[#EA580C] hover:text-[#EA580C] dark:border-[#262626] dark:bg-[#0D0D0D] dark:text-[#F5F5F5] dark:hover:border-[#EA580C]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Lihat Website</span>
             </Link>
             <div>
-              <h1 className="text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+              <h1 className="text-sm font-bold text-[#111111] sm:text-base dark:text-[#F5F5F5]">
                 Admin CMS Portofolio
               </h1>
-              <p className="hidden text-[11px] text-slate-500 sm:block dark:text-slate-400">
+              <p className="hidden font-mono text-[10px] text-[#737373] sm:block">
                 {dirty
                   ? "Ada perubahan yang belum disimpan"
                   : isCustomized
-                  ? "Menggunakan data kustom tersimpan di browser"
+                  ? "Data kustom aktif (tersimpan di browser)"
                   : "Menggunakan data bawaan src/data/portfolio.ts"}
               </p>
             </div>
@@ -265,26 +264,19 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={handleSave}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#EA580C] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#C2410C]"
             >
               <Save className="h-3.5 w-3.5" />
               <span>Simpan</span>
             </button>
 
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Ubah tema"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-            >
-              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+            <ThemeToggle />
 
             <button
               type="button"
               onClick={handleLogout}
               title="Kunci Panel Admin"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-rose-300 hover:text-rose-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] hover:border-[#DC2626] hover:text-[#DC2626] dark:border-[#262626] dark:bg-[#0D0D0D] dark:text-[#F5F5F5]"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -294,14 +286,14 @@ export function AdminDashboard() {
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         {saveToast && (
-          <div className="mb-6 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+          <div className="mb-6 flex items-center gap-2 rounded-xl border border-[#EA580C] bg-[#EA580C]/10 px-4 py-3 font-mono text-xs font-semibold text-[#EA580C]">
             <Check className="h-4 w-4 shrink-0" />
             <span>{saveToast}</span>
           </div>
         )}
 
         {/* Navigation Tabs */}
-        <div className="mb-8 flex flex-wrap gap-2 border-b border-slate-200 pb-4 dark:border-slate-800">
+        <div className="mb-8 flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-4 dark:border-[#262626]">
           {(
             [
               { id: "projects", label: "Proyek & Gambar", icon: FolderKanban },
@@ -318,10 +310,10 @@ export function AdminDashboard() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-medium transition-colors duration-200 ${
                   isActive
-                    ? "bg-indigo-600 text-white"
-                    : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-indigo-400"
+                    ? "bg-[#111111] text-[#FFFFFF] dark:bg-[#F5F5F5] dark:text-[#000000]"
+                    : "border border-[#E5E5E5] bg-[#FFFFFF] text-[#525252] hover:border-[#111111] hover:text-[#111111] dark:border-[#262626] dark:bg-[#0D0D0D] dark:text-[#A3A3A3] dark:hover:border-[#F5F5F5] dark:hover:text-[#F5F5F5]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -343,10 +335,10 @@ export function AdminDashboard() {
 
         {/* TAB 2: PROFILE & HERO */}
         {activeTab === "profile" && (
-          <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60">
+          <div className="space-y-6 rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 dark:border-[#262626] dark:bg-[#0D0D0D]">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Logo / Brand Navbar
                 </label>
                 <input
@@ -358,11 +350,11 @@ export function AdminDashboard() {
                       profile: { ...prev.profile, brandName: e.target.value },
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Nama Lengkap
                 </label>
                 <input
@@ -375,11 +367,11 @@ export function AdminDashboard() {
                       footer: { ...prev.footer, copyrightHolder: e.target.value },
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Peran / Jabatan
                 </label>
                 <input
@@ -391,11 +383,11 @@ export function AdminDashboard() {
                       profile: { ...prev.profile, role: e.target.value },
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Lokasi
                 </label>
                 <input
@@ -407,13 +399,13 @@ export function AdminDashboard() {
                       profile: { ...prev.profile, location: e.target.value },
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={inputClass}
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Status Ketersediaan (Hero Badge)
               </label>
               <input
@@ -425,12 +417,12 @@ export function AdminDashboard() {
                     profile: { ...prev.profile, availability: e.target.value },
                   }))
                 }
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Hero Headline
               </label>
               <input
@@ -442,12 +434,12 @@ export function AdminDashboard() {
                     profile: { ...prev.profile, headline: e.target.value },
                   }))
                 }
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Hero Sub-headline
               </label>
               <textarea
@@ -459,13 +451,13 @@ export function AdminDashboard() {
                     profile: { ...prev.profile, subheadline: e.target.value },
                   }))
                 }
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                className={inputClass}
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Tentang Saya — Paragraf 1
                 </label>
                 <textarea
@@ -483,11 +475,11 @@ export function AdminDashboard() {
                       },
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Tentang Saya — Paragraf 2
                 </label>
                 <textarea
@@ -505,14 +497,14 @@ export function AdminDashboard() {
                       },
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={inputClass}
                 />
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Email Kontak
                 </label>
                 <input
@@ -524,11 +516,11 @@ export function AdminDashboard() {
                       profile: { ...prev.profile, email: e.target.value },
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   URL GitHub
                 </label>
                 <input
@@ -540,11 +532,11 @@ export function AdminDashboard() {
                       profile: { ...prev.profile, githubUrl: e.target.value },
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   URL LinkedIn
                 </label>
                 <input
@@ -556,7 +548,7 @@ export function AdminDashboard() {
                       profile: { ...prev.profile, linkedinUrl: e.target.value },
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={inputClass}
                 />
               </div>
             </div>
@@ -569,10 +561,10 @@ export function AdminDashboard() {
             {activeDraft.skills.map((category, idx) => (
               <div
                 key={category.id}
-                className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60"
+                className="space-y-3 rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-5 dark:border-[#262626] dark:bg-[#0D0D0D]"
               >
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                     Nama Kategori
                   </label>
                   <input
@@ -585,11 +577,11 @@ export function AdminDashboard() {
                         return { ...prev, skills };
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                     Subjudul Singkat
                   </label>
                   <input
@@ -602,11 +594,11 @@ export function AdminDashboard() {
                         return { ...prev, skills };
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                     Daftar Skill (1 per baris)
                   </label>
                   <textarea
@@ -625,7 +617,7 @@ export function AdminDashboard() {
                         return { ...prev, skills };
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-950"
+                    className="w-full rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2 font-mono text-xs text-[#111111] focus:border-[#EA580C] focus:outline-none dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5]"
                   />
                 </div>
               </div>
@@ -637,8 +629,8 @@ export function AdminDashboard() {
         {activeTab === "timeline" && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm text-slate-600 dark:text-slate-400">
-                Kelola daftar pengalaman kerja dan sertifikasi yang tampil pada timeline vertikal.
+              <p className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+                Kelola daftar pengalaman kerja dan sertifikasi pada timeline vertikal.
               </p>
               <button
                 type="button"
@@ -649,14 +641,15 @@ export function AdminDashboard() {
                     title: "Posisi / Sertifikasi Baru",
                     organization: "Nama Perusahaan / Lembaga",
                     period: String(new Date().getFullYear()),
-                    description: "Deskripsi singkat tanggung jawab atau cakupan sertifikasi.",
+                    description:
+                      "Deskripsi singkat tanggung jawab atau cakupan sertifikasi.",
                   };
                   updateDraft((prev) => ({
                     ...prev,
                     timeline: [newItem, ...prev.timeline],
                   }));
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#EA580C] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#C2410C]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Tambah Item</span>
@@ -666,7 +659,7 @@ export function AdminDashboard() {
             {activeDraft.timeline.map((item, idx) => (
               <div
                 key={item.id}
-                className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60"
+                className="space-y-3 rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-5 dark:border-[#262626] dark:bg-[#0D0D0D]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <select
@@ -681,7 +674,7 @@ export function AdminDashboard() {
                         return { ...prev, timeline };
                       })
                     }
-                    className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-950"
+                    className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-1.5 font-mono text-xs font-semibold text-[#111111] dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5]"
                   >
                     <option value="experience">Pengalaman Kerja</option>
                     <option value="certification">Sertifikasi</option>
@@ -695,7 +688,7 @@ export function AdminDashboard() {
                         timeline: prev.timeline.filter((t) => t.id !== item.id),
                       }))
                     }
-                    className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                    className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#DC2626] hover:bg-[#DC2626]/10"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Hapus</span>
@@ -714,7 +707,7 @@ export function AdminDashboard() {
                         return { ...prev, timeline };
                       })
                     }
-                    className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                    className={inputClass}
                   />
                   <input
                     type="text"
@@ -730,7 +723,7 @@ export function AdminDashboard() {
                         return { ...prev, timeline };
                       })
                     }
-                    className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                    className={inputClass}
                   />
                   <input
                     type="text"
@@ -743,7 +736,7 @@ export function AdminDashboard() {
                         return { ...prev, timeline };
                       })
                     }
-                    className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                    className={inputClass}
                   />
                 </div>
 
@@ -761,7 +754,7 @@ export function AdminDashboard() {
                       return { ...prev, timeline };
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className={inputClass}
                 />
               </div>
             ))}
@@ -771,38 +764,38 @@ export function AdminDashboard() {
         {/* TAB 5: PUBLISH & BACKUP */}
         {activeTab === "publish" && (
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <div className="rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 dark:border-[#262626] dark:bg-[#0D0D0D]">
+              <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
                 Publikasi Permanen ke Vercel (Tanpa Database)
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Saat Anda menekan <strong>Simpan</strong>, perubahan langsung tersimpan di browser ini (IndexedDB) agar bisa langsung dipratinjau. Untuk mempublikasikan gambar dan konten baru ke seluruh pengunjung secara permanen di Vercel Hobby tier:
+              <p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+                Saat Anda menekan <strong>Simpan</strong>, perubahan langsung tersimpan di browser ini (IndexedDB) agar bisa dipratinjau. Untuk mempublikasikan gambar dan konten baru secara permanen di Vercel Hobby tier:
               </p>
-              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-xs text-slate-600 dark:text-slate-300">
-                <li>Klik tombol <strong>Unduh portfolio.ts</strong> di bawah.</li>
+              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-xs text-[#525252] dark:text-[#D4D4D4]">
+                <li>Klik tombol <strong>Unduh src/data/portfolio.ts</strong> di bawah.</li>
                 <li>
                   Timpa file <code className="font-mono">src/data/portfolio.ts</code> di repository Anda.
                 </li>
                 <li>
-                  Jalankan <code className="font-mono">git push</code> — Vercel akan otomatis membangun ulang situs Anda.
+                  Jalankan <code className="font-mono">git push</code> — Vercel akan otomatis build ulang situs Anda.
                 </li>
               </ol>
 
               <button
                 type="button"
                 onClick={handleExportTs}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-700"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#EA580C] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#C2410C]"
               >
                 <Download className="h-4 w-4" />
                 <span>Unduh src/data/portfolio.ts</span>
               </button>
             </div>
 
-            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <div className="space-y-4 rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 dark:border-[#262626] dark:bg-[#0D0D0D]">
+              <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
                 Backup, Restore & Reset
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <p className="text-sm text-[#525252] dark:text-[#A3A3A3]">
                 Cadangkan seluruh data (termasuk gambar proyek yang diunggah) dalam format JSON atau kembalikan ke konten bawaan.
               </p>
 
@@ -810,7 +803,7 @@ export function AdminDashboard() {
                 <button
                   type="button"
                   onClick={handleExportJson}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-2 font-mono text-xs font-medium text-[#111111] hover:border-[#111111] dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:hover:border-[#F5F5F5]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Ekspor JSON</span>
@@ -819,7 +812,7 @@ export function AdminDashboard() {
                 <button
                   type="button"
                   onClick={() => importInputRef.current?.click()}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-2 font-mono text-xs font-medium text-[#111111] hover:border-[#111111] dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:hover:border-[#F5F5F5]"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   <span>Impor JSON</span>
@@ -839,7 +832,7 @@ export function AdminDashboard() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-2 rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-300"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#DC2626]/40 bg-[#DC2626]/5 px-4 py-2 font-mono text-xs font-medium text-[#DC2626] hover:bg-[#DC2626]/10"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Reset Default</span>
@@ -847,7 +840,7 @@ export function AdminDashboard() {
               </div>
 
               {importError && (
-                <p className="text-xs font-medium text-rose-500">{importError}</p>
+                <p className="text-xs font-medium text-[#DC2626]">{importError}</p>
               )}
             </div>
           </div>
