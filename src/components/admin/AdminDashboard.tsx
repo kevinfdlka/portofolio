@@ -9,6 +9,7 @@ import {
   Code2,
   Download,
   FolderKanban,
+  IdCard,
   Lock,
   LogOut,
   Plus,
@@ -26,13 +27,20 @@ import {
   triggerFileDownload,
 } from "@/lib/storage";
 import { ProjectEditor } from "@/components/admin/ProjectEditor";
+import { BiodataEditor } from "@/components/admin/BiodataEditor";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-type AdminTab = "projects" | "profile" | "skills" | "timeline" | "publish";
+type AdminTab =
+  | "projects"
+  | "biodata"
+  | "profile"
+  | "skills"
+  | "timeline"
+  | "publish";
 
 const SESSION_AUTH_KEY = "portfolio_admin_unlocked_v1";
 const EXPECTED_PASSCODE =
-  process.env.NEXT_PUBLIC_ADMIN_PASSCODE?.trim() || "admin123";
+  process.env.NEXT_PUBLIC_ADMIN_PASSCODE?.trim() || "kazekage01";
 
 const authListeners = new Set<() => void>();
 function subscribeAuth(listener: () => void) {
@@ -98,7 +106,7 @@ export function AdminDashboard() {
       setDraft(data);
       setSessionAuth(true);
     } else {
-      setAuthError("Passcode tidak cocok. Default: admin123");
+      setAuthError("Passcode tidak valid. Silakan coba lagi.");
     }
   };
 
@@ -214,20 +222,6 @@ export function AdminDashboard() {
               <span>Masuk ke Panel Admin</span>
             </button>
           </form>
-
-          <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5 text-xs text-[#525252] dark:border-[#262626] dark:bg-[#141414] dark:text-[#A3A3A3]">
-            <p className="font-semibold text-[#111111] dark:text-[#F5F5F5]">
-              Info Akses Default:
-            </p>
-            <p className="mt-1">
-              Passcode bawaan adalah{" "}
-              <code className="rounded bg-[#E5E5E5] px-1.5 py-0.5 font-mono text-[#111111] dark:bg-[#262626] dark:text-[#EA580C]">
-                admin123
-              </code>
-              . Untuk mengganti passcode di Vercel, tambahkan Environment Variable{" "}
-              <code className="font-mono">NEXT_PUBLIC_ADMIN_PASSCODE</code>.
-            </p>
-          </div>
         </div>
       </div>
     );
@@ -297,6 +291,7 @@ export function AdminDashboard() {
           {(
             [
               { id: "projects", label: "Proyek & Gambar", icon: FolderKanban },
+              { id: "biodata", label: "Biodata & Foto", icon: IdCard },
               { id: "profile", label: "Profil & Hero", icon: User },
               { id: "skills", label: "Tech Stack", icon: Code2 },
               { id: "timeline", label: "Pengalaman & Sertifikasi", icon: Briefcase },
@@ -329,6 +324,16 @@ export function AdminDashboard() {
             projects={activeDraft.projects}
             onChange={(nextProjects) =>
               updateDraft((prev) => ({ ...prev, projects: nextProjects }))
+            }
+          />
+        )}
+
+        {/* TAB 2: BIODATA, FOTO DIRI & RIWAYAT */}
+        {activeTab === "biodata" && (
+          <BiodataEditor
+            biodata={activeDraft.biodata}
+            onChange={(nextBiodata) =>
+              updateDraft((prev) => ({ ...prev, biodata: nextBiodata }))
             }
           />
         )}

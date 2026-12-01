@@ -20,7 +20,8 @@ function openDatabase(): Promise<IDBDatabase> {
       }
     };
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error("Gagal membuka IndexedDB"));
+    request.onerror = () =>
+      reject(request.error ?? new Error("Gagal membuka IndexedDB"));
   });
 }
 
@@ -100,7 +101,6 @@ export async function compressImageFile(
     throw new Error("File harus berupa gambar (PNG, JPG, WebP, atau SVG).");
   }
 
-  // Untuk SVG, baca langsung sebagai data URL tanpa rasterisasi
   if (file.type === "image/svg+xml") {
     const dataUrl = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
@@ -108,7 +108,10 @@ export async function compressImageFile(
       reader.onerror = () => reject(new Error("Gagal membaca file SVG."));
       reader.readAsDataURL(file);
     });
-    return { dataUrl, sizeKb: Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024)) };
+    return {
+      dataUrl,
+      sizeKb: Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024)),
+    };
   }
 
   const imageBitmapUrl = URL.createObjectURL(file);
@@ -134,7 +137,6 @@ export async function compressImageFile(
 
     ctx.drawImage(img, 0, 0, width, height);
 
-    // Gunakan WebP jika didukung browser, fallback ke JPEG
     let dataUrl = canvas.toDataURL("image/webp", quality);
     if (!dataUrl.startsWith("data:image/webp")) {
       dataUrl = canvas.toDataURL("image/jpeg", quality);
@@ -183,6 +185,22 @@ export interface TimelineItem {
   highlights?: string[];
 }
 
+export interface EducationItem {
+  id: string;
+  institution: string;
+  degree: string;
+  period: string;
+  note?: string;
+}
+
+export interface BiodataInfo {
+  photo: string;
+  summary: string;
+  openToRoles: string[];
+  details: Array<{ label: string; value: string }>;
+  education: EducationItem[];
+}
+
 export interface PortfolioData {
   profile: {
     brandName: string;
@@ -201,6 +219,7 @@ export interface PortfolioData {
   skills: SkillCategory[];
   projects: ProjectItem[];
   timeline: TimelineItem[];
+  biodata: BiodataInfo;
   footer: {
     copyrightHolder: string;
     copyrightYear: string;
@@ -212,7 +231,11 @@ export const defaultPortfolioData: PortfolioData = ${serialized};
 `;
 }
 
-export function triggerFileDownload(filename: string, content: string, mimeType: string): void {
+export function triggerFileDownload(
+  filename: string,
+  content: string,
+  mimeType: string
+): void {
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

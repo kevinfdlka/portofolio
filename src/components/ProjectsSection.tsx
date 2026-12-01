@@ -33,7 +33,7 @@ export function ProjectsSection() {
               Studi Kasus & Sistem Produksi
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base dark:text-[#A3A3A3]">
-              Implementasi nyata sistem ERP, manajemen transaksi finansial, kontrol akses berbasis role, hingga pemantauan infrastruktur IT.
+              Implementasi nyata aplikasi web, manajemen sistem operasional, kontrol akses berbasis role, hingga sistem helpdesk IT Support.
             </p>
           </div>
 

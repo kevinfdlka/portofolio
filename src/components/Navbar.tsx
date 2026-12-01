@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { Menu, Settings2, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -12,6 +11,7 @@ const NAV_ITEMS = [
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
+  { label: "Biodata", href: "#biodata" },
 ];
 
 export function Navbar() {
@@ -47,15 +47,6 @@ export function Navbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-2">
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-1.5 font-mono text-xs font-medium text-[#111111] transition-colors duration-200 hover:border-[#EA580C] hover:text-[#EA580C] dark:border-[#262626] dark:bg-[#0D0D0D] dark:text-[#F5F5F5] dark:hover:border-[#EA580C] dark:hover:text-[#F97316]"
-            title="Panel Admin untuk upload gambar proyek & edit informasi"
-          >
-            <Settings2 className="h-3.5 w-3.5" />
-            <span>Admin</span>
-          </Link>
-
           <ThemeToggle />
 
           <button

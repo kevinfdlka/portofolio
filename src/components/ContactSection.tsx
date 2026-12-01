@@ -95,7 +95,7 @@ export function ContactSection() {
               Mari diskusikan kebutuhan sistem Anda
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base dark:text-[#A3A3A3]">
-              Terbuka untuk kolaborasi pengembangan sistem ERP, aplikasi web bisnis, optimasi database, maupun konsultasi infrastruktur IT.
+              Terbuka untuk kesempatan kerja maupun proyek di bidang IT Support, Web Developer, Manajemen Sistem, serta UI/Web Design.
             </p>
 
             <div className="mt-6">
@@ -283,7 +283,7 @@ export function ContactSection() {
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, subject: e.target.value }))
                       }
-                      placeholder="Contoh: Pengembangan Sistem ERP / Konsultasi Web App"
+                      placeholder="Contoh: Lowongan IT Support / Pembuatan Web App / UI Design"
                       className="w-full rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#A3A3A3] focus:border-[#EA580C] focus:outline-none dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:placeholder:text-[#525252] dark:focus:border-[#EA580C]"
                     />
                   </div>

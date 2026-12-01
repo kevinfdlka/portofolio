@@ -6,6 +6,7 @@ import { AboutSkillsSection } from "@/components/AboutSkillsSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ContactSection } from "@/components/ContactSection";
+import { BiodataSection } from "@/components/BiodataSection";
 import { Footer } from "@/components/Footer";
 
 export function PortfolioHome() {
@@ -18,6 +19,7 @@ export function PortfolioHome() {
         <ProjectsSection />
         <ExperienceSection />
         <ContactSection />
+        <BiodataSection />
       </main>
       <Footer />
     </div>

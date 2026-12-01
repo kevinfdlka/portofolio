@@ -29,6 +29,22 @@ export interface TimelineItem {
   highlights?: string[];
 }
 
+export interface EducationItem {
+  id: string;
+  institution: string;
+  degree: string;
+  period: string;
+  note?: string;
+}
+
+export interface BiodataInfo {
+  photo: string;
+  summary: string;
+  openToRoles: string[];
+  details: Array<{ label: string; value: string }>;
+  education: EducationItem[];
+}
+
 export interface PortfolioData {
   profile: {
     brandName: string;
@@ -47,6 +63,7 @@ export interface PortfolioData {
   skills: SkillCategory[];
   projects: ProjectItem[];
   timeline: TimelineItem[];
+  biodata: BiodataInfo;
   footer: {
     copyrightHolder: string;
     copyrightYear: string;
@@ -56,105 +73,106 @@ export interface PortfolioData {
 
 export const defaultPortfolioData: PortfolioData = {
   profile: {
-    brandName: "Raka.dev",
-    fullName: "Raka Pratama",
-    role: "Software & Web Developer",
-    availability: "Tersedia untuk proyek strategis & konsultasi sistem",
-    location: "Jakarta, Indonesia",
-    headline: "Membangun Sistem ERP, Aplikasi Web Kompleks & Infrastruktur IT yang Andal",
+    brandName: "Kevin.dev",
+    fullName: "Kevin Fadlika",
+    role: "IT Support, Web Developer & UI Designer",
+    availability: "Terbuka untuk IT Support, Web Developer & UI/Web Design",
+    location: "Indonesia",
+    headline:
+      "Membangun Aplikasi Web, Manajemen Sistem & Solusi IT Support yang Rapi dan Andal",
     subheadline:
-      "Software & Web Developer yang berfokus pada arsitektur perangkat lunak skala bisnis — mulai dari sistem ERP terintegrasi, aplikasi manajemen transaksi finansial, hingga otomasi dan stabilitas infrastruktur server.",
+      "Berfokus pada pengembangan Web App, sistem manajemen internal berbasis web, dukungan operasional IT Support, hingga perancangan desain antarmuka (UI/Web Design) yang bersih dan mudah digunakan.",
     aboutParagraphs: [
-      "Saya adalah Software & Web Developer dengan fokus utama merancang dan mengembangkan sistem informasi bisnis yang terukur, aman, dan mudah dipelihara. Pengalaman saya mencakup siklus penuh pengembangan perangkat lunak: analisis proses bisnis, perancangan basis data relasional, pembuatan API berkinerja tinggi, hingga antarmuka pengguna modern yang responsif.",
-      "Selain pengembangan aplikasi seperti sistem ERP, pencatatan transaksi valuta asing, dan portal administrasi berbasis role (RBAC), saya juga menangani kesiapan infrastruktur IT — termasuk containerization, CI/CD, manajemen jaringan internal, serta optimasi performa server agar operasional bisnis berjalan stabil tanpa hambatan.",
+      "Saya adalah seorang Web Developer, IT Support, sekaligus Desainer Web yang berfokus membangun aplikasi web dan sistem manajemen operasional yang rapi, cepat, serta mudah dipakai tim. Mulai dari perancangan tampilan antarmuka, pengelolaan database, hingga memastikan aplikasi berjalan lancar di lingkungan produksi.",
+      "Selain pengembangan Web App dan sistem administrasi berbasis role, saya juga siap menangani kebutuhan IT Support harian — mulai dari troubleshooting perangkat & jaringan, pemeliharaan sistem internal, hingga pembuatan desain visual dan antarmuka digital untuk mendukung produktivitas bisnis.",
     ],
-    email: "raka.pratama@example.com",
-    githubUrl: "https://github.com/rakapratama-dev",
-    linkedinUrl: "https://linkedin.com/in/rakapratama-dev",
+    email: "kevin.fadlika@example.com",
+    githubUrl: "https://github.com/kevinfdlka",
+    linkedinUrl: "https://linkedin.com/in/kevinfdlka",
     highlights: [
-      { label: "Pengalaman", value: "5+ Tahun" },
-      { label: "Sistem Enterprise", value: "15+ Modul" },
-      { label: "Fokus Utama", value: "ERP & Web App" },
-      { label: "Uptime Target", value: "99.9% SLA" },
+      { label: "Fokus Utama", value: "Web App & Sistem" },
+      { label: "Peran Tersedia", value: "IT Support & Dev" },
+      { label: "Keahlian Visual", value: "UI / Web Design" },
+      { label: "Komitmen", value: "Responsif & Rapi" },
     ],
   },
   skills: [
     {
       id: "backend-db",
-      title: "Backend & Database",
-      subtitle: "Arsitektur API, logika bisnis kompleks & integritas data",
+      title: "Web App & Manajemen Sistem",
+      subtitle: "Logika aplikasi, pengolahan data & manajemen hak akses",
       items: [
-        "Node.js",
-        "TypeScript",
+        "Next.js (App Router)",
+        "Node.js & TypeScript",
         "Laravel / PHP",
-        "REST API & GraphQL",
+        "REST API",
         "PostgreSQL",
         "MySQL / MariaDB",
-        "Prisma & Drizzle ORM",
-        "Redis Caching",
+        "Prisma ORM",
+        "Role-Based Access (RBAC)",
       ],
     },
     {
       id: "frontend-ui",
-      title: "Frontend & UI",
-      subtitle: "Antarmuka dashboard cepat, responsif & aksesibel",
+      title: "Frontend & UI / Web Design",
+      subtitle: "Antarmuka modern, responsif, bersih & ramah pengguna",
       items: [
-        "Next.js (App Router)",
-        "React 19",
+        "React & Next.js",
         "Tailwind CSS",
-        "TypeScript Strict",
-        "Data Tables & Charts",
-        "Form Validation",
-        "Responsive Design",
-        "Web Performance",
+        "Figma UI Design",
+        "Wireframing & Prototyping",
+        "Responsive Web Design",
+        "Design System",
+        "Landing Page & Dashboard",
+        "Desain Grafis Dasar",
       ],
     },
     {
       id: "tools-infra",
-      title: "Tools & Infrastructure",
-      subtitle: "Deployment, container, keamanan jaringan & observability",
+      title: "IT Support & Infrastructure",
+      subtitle: "Troubleshooting, pemeliharaan sistem & manajemen jaringan",
       items: [
-        "Docker & Compose",
-        "Linux Server (Ubuntu)",
-        "Nginx Reverse Proxy",
-        "GitHub Actions CI/CD",
-        "Vercel & Cloud VPS",
-        "MikroTik & VPN",
-        "Automated Backup",
-        "Prometheus / Grafana",
+        "Hardware & Software Support",
+        "Windows & Linux Admin",
+        "Jaringan LAN / Wi-Fi / VPN",
+        "MikroTik Dasar",
+        "Backup & Recovery Data",
+        "Git & GitHub",
+        "Vercel & VPS Deployment",
+        "Asset & Helpdesk Ticketing",
       ],
     },
   ],
   projects: [
     {
-      id: "erp-manufaktur",
-      title: "NexusERP — Sistem ERP Manufaktur & Distribusi",
-      category: "Enterprise ERP",
+      id: "sim-operasional",
+      title: "OpsCore — Sistem Manajemen Operasional & Inventori",
+      category: "Manajemen Sistem",
       year: "2026",
       image: "/projects/erp-system.svg",
       problem:
-        "Pencatatan inventori gudang, pengadaan barang, dan jurnal akuntansi masih tersebar di berbagai spreadsheet sehingga sering memicu selisih stok dan keterlambatan laporan bulanan.",
+        "Pencatatan stok barang, pengajuan permintaan internal, dan laporan operasional harian masih dilakukan terpisah di spreadsheet sehingga rawan selisih data dan lambat saat rekap.",
       solution:
-        "Merancang sistem ERP modular berbasis web yang mengintegrasikan Purchase Order, mutasi gudang real-time, Bill of Materials (BOM), dan penjurnalan otomatis ke buku besar dengan audit trail lengkap.",
-      impact: "Memangkas waktu tutup buku bulanan hingga 60% & menekan selisih stok < 0.2%.",
-      techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Docker"],
-      liveUrl: "https://erp-demo.example.com",
-      repoUrl: "https://github.com/rakapratama-dev/nexus-erp",
+        "Membangun aplikasi manajemen sistem terpusat berbasis web yang mengelola data inventori, keluar-masuk barang, persetujuan permintaan, serta ekspor laporan bulanan secara otomatis.",
+      impact: "Mempercepat rekap operasional harian hingga 60% & meminimalkan human error.",
+      techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
+      liveUrl: "https://opscore-demo.example.com",
+      repoUrl: "https://github.com/kevinfdlka",
     },
     {
       id: "valas-flow",
-      title: "ValasFlow — Manajemen Transaksi & Valuta Asing",
-      category: "FinTech / Treasury",
+      title: "ValasFlow — Manajemen Transaksi & Pencatatan Keuangan",
+      category: "Web App Transaksi",
       year: "2025",
       image: "/projects/valas-flow.svg",
       problem:
-        "Perubahan kurs mata uang yang dinamis menyulitkan teller menghitung spread jual-beli, mengelola posisi kas multi-currency, serta menyusun pelaporan transaksi rutin secara akurat.",
+        "Pencatatan transaksi harian multi-mata uang dan perhitungan selisih kurs secara manual menyulitkan staf dalam melakukan rekonsiliasi kas dan menyusun laporan harian.",
       solution:
-        "Membangun aplikasi transaksi valas dengan rate engine tersentralisasi, kalkulasi otomatis laba-rugi selisih kurs (weighted average), pencatatan KYC nasabah, dan ekspor laporan siap audit.",
-      impact: "Memproses 1.200+ transaksi harian dengan akurasi rekonsiliasi kas 100%.",
-      techStack: ["Next.js", "Node.js", "PostgreSQL", "Redis", "Tailwind CSS"],
+        "Merancang aplikasi web pencatatan transaksi dengan kalkulasi otomatis, riwayat transaksi terfilter, cetak bukti transaksi rapi, dan dashboard ringkasan kas real-time.",
+      impact: "Memproses ratusan transaksi harian dengan pencatatan yang konsisten dan mudah diaudit.",
+      techStack: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
       liveUrl: "https://valasflow-demo.example.com",
-      repoUrl: "https://github.com/rakapratama-dev/valas-flow",
+      repoUrl: "https://github.com/kevinfdlka",
     },
     {
       id: "role-gate",
@@ -163,78 +181,112 @@ export const defaultPortfolioData: PortfolioData = {
       year: "2025",
       image: "/projects/role-gate.svg",
       problem:
-        "Perusahaan multi-cabang membutuhkan pemisahan hak akses granular untuk puluhan divisi tanpa risiko kebocoran data sensitif maupun tumpang tindih persetujuan dokumen.",
+        "Tim lintas divisi membutuhkan pembagian hak akses menu yang jelas agar data penting hanya dapat diakses dan disetujui oleh pihak yang berwenang.",
       solution:
-        "Mengembangkan sistem administrasi multi-tenant dengan matriks Role-Based Access Control (RBAC), alur approval berjenjang, manajemen sesi aman, dan log aktivitas real-time setiap aksi pengguna.",
-      impact: "Digunakan oleh 180+ staf lintas 8 cabang dengan kepatuhan audit internal penuh.",
-      techStack: ["TypeScript", "React", "Laravel", "MySQL", "JWT / RBAC"],
+        "Mengembangkan sistem administrasi berbasis role (Admin, Supervisor, Staff) lengkap dengan pengaturan izin granular, alur approval dokumen, serta log aktivitas pengguna.",
+      impact: "Menjaga kerapian akses data operasional lintas divisi dengan tampilan antarmuka intuitif.",
+      techStack: ["TypeScript", "React", "Laravel", "MySQL", "RBAC"],
       liveUrl: "https://rolegate-demo.example.com",
-      repoUrl: "https://github.com/rakapratama-dev/role-gate-rbac",
+      repoUrl: "https://github.com/kevinfdlka",
     },
     {
       id: "infra-pulse",
-      title: "InfraPulse — Monitoring Infrastruktur IT & Asset Desk",
-      category: "IT Infrastructure",
+      title: "InfraPulse — Sistem Helpdesk IT Support & Inventaris Aset",
+      category: "IT Support & Asset",
       year: "2024",
       image: "/projects/infra-pulse.svg",
       problem:
-        "Tim IT kesulitan memantau kesehatan server on-premise, masa berlaku lisensi perangkat, serta tiket gangguan cabang secara terpusat sebelum berdampak ke operasional.",
+        "Laporan kendala perangkat kantor dan pelacakan aset komputer/jaringan sebelumnya hanya melalui pesan chat sehingga riwayat perbaikan sering tercecer.",
       solution:
-        "Membangun dashboard pemantauan uptime server, inventaris aset IT, dan sistem helpdesk berbasis SLA dengan notifikasi peringatan otomatis ke Telegram/Email saat anomali terdeteksi.",
-      impact: "Menurunkan Mean Time to Resolution (MTTR) insiden server sebesar 45%.",
-      techStack: ["Next.js", "Node.js", "Linux", "Nginx", "PostgreSQL"],
+        "Membangun web app ticketing IT Support dan pendataan aset perangkat (PC, printer, router, lisensi) lengkap dengan status penanganan tiket dan riwayat maintenance.",
+      impact: "Mempercepat respon penanganan kendala IT serta menertibkan data inventaris perangkat.",
+      techStack: ["Next.js", "TypeScript", "PostgreSQL", "IT Support"],
       liveUrl: "https://infrapulse-demo.example.com",
-      repoUrl: "https://github.com/rakapratama-dev/infra-pulse",
+      repoUrl: "https://github.com/kevinfdlka",
     },
   ],
   timeline: [
     {
       id: "exp-1",
       type: "experience",
-      title: "Senior Software & Web Developer",
-      organization: "PT Solusi Sistem Nusantara",
+      title: "Web Developer & Manajemen Sistem",
+      organization: "Proyek Mandiri & Freelance",
       period: "2023 — Sekarang",
       description:
-        "Memimpin arsitektur dan pengembangan modul inti sistem ERP internal, integrasi API pembayaran/perbankan, serta standardisasi deployment berbasis Docker & CI/CD.",
+        "Merancang dan membangun aplikasi web, dashboard manajemen data, website profil perusahaan, serta desain antarmuka UI yang responsif untuk kebutuhan bisnis.",
       highlights: [
-        "Migrasi sistem legacy ke Next.js & PostgreSQL dengan peningkatan kecepatan query 3x",
-        "Merancang arsitektur RBAC terpadu untuk 6 unit bisnis",
+        "Mengembangkan aplikasi manajemen operasional, inventori, dan administrasi berbasis role",
+        "Mengerjakan desain UI/UX hingga implementasi frontend & backend siap deploy",
       ],
     },
     {
       id: "exp-2",
       type: "experience",
-      title: "Full-Stack Developer & IT Infrastructure",
-      organization: "PT Artha Valas Sejahtera",
+      title: "IT Support & System Maintenance",
+      organization: "Operasional & Dukungan Teknis",
       period: "2021 — 2023",
       description:
-        "Mengembangkan aplikasi pencatatan transaksi valuta asing multi-cabang sekaligus mengelola infrastruktur server Linux, backup otomatis, dan jaringan VPN antar cabang.",
+        "Menangani troubleshooting hardware/software, instalasi dan pemeliharaan jaringan lokal kantor, backup data rutin, serta pendampingan teknis pengguna.",
       highlights: [
-        "Membangun sistem kas & kurs real-time untuk 10+ loket transaksi",
-        "Menjaga ketersediaan server operasional di atas 99.9% uptime",
+        "Menjaga stabilitas perangkat kerja, printer, jaringan LAN/Wi-Fi, dan sistem harian",
+        "Mendokumentasikan inventaris aset IT dan panduan penggunaan sistem bagi staf",
       ],
     },
     {
       id: "cert-1",
       type: "certification",
-      title: "AWS Certified Cloud Practitioner / Cloud Architecture",
-      organization: "Amazon Web Services",
+      title: "Web Development & Modern Frontend Engineering",
+      organization: "Sertifikasi Kompetensi Web",
       period: "2025",
       description:
-        "Validasi kompetensi arsitektur cloud, keamanan infrastruktur, manajemen jaringan, serta efisiensi biaya operasional server.",
+        "Pendalaman pengembangan aplikasi web modern menggunakan React, Next.js, TypeScript, manajemen database, dan praktik desain antarmuka responsif.",
     },
     {
       id: "cert-2",
       type: "certification",
-      title: "MikroTik Certified Network Associate (MTCNA)",
-      organization: "MikroTik",
+      title: "IT Support & Network Administration Fundamentals",
+      organization: "Sertifikasi Infrastruktur & Support",
       period: "2023",
       description:
-        "Sertifikasi pengelolaan routing jaringan enterprise, firewall, VPN site-to-site, dan manajemen bandwidth infrastruktur kantor.",
+        "Penguasaan diagnosa perangkat keras/lunak, administrasi sistem operasi, konfigurasi jaringan dasar, dan manajemen keamanan operasional.",
     },
   ],
+  biodata: {
+    photo: "/profile-placeholder.svg",
+    summary:
+      "Siap berkontribusi secara penuh waktu (full-time), kontrak, maupun proyek lepas untuk posisi IT Support, Web Developer, dan UI/Web Designer. Terbiasa belajar cepat, komunikatif dengan tim non-teknis, dan teliti terhadap detail tampilan maupun fungsi sistem.",
+    openToRoles: [
+      "IT Support",
+      "Web Developer",
+      "Manajemen Sistem",
+      "UI / Web Design",
+    ],
+    details: [
+      { label: "Nama Lengkap", value: "Kevin Fadlika" },
+      { label: "Domisili", value: "Indonesia" },
+      { label: "Fokus Bidang", value: "Web App, Manajemen Sistem, IT Support & Design" },
+      { label: "Bahasa", value: "Bahasa Indonesia (Aktif), English (Teknis)" },
+      { label: "Ketersediaan", value: "Full-time / Remote / Onsite / Freelance" },
+    ],
+    education: [
+      {
+        id: "edu-1",
+        institution: "Universitas / Institusi Pendidikan Anda",
+        degree: "Teknik Informatika / Sistem Informasi",
+        period: "2020 — 2024",
+        note: "Fokus pada rekayasa perangkat lunak, pemrograman web, manajemen basis data, dan jaringan komputer.",
+      },
+      {
+        id: "edu-2",
+        institution: "SMA / SMK Anda",
+        degree: "Teknik Komputer & Jaringan / IPA",
+        period: "2017 — 2020",
+        note: "Dasar perakitan perangkat, troubleshooting sistem operasi, dan desain grafis.",
+      },
+    ],
+  },
   footer: {
-    copyrightHolder: "Raka Pratama",
+    copyrightHolder: "Kevin Fadlika",
     copyrightYear: "2026",
     tagline: "Dibangun dengan Next.js, TypeScript & Tailwind CSS.",
   },

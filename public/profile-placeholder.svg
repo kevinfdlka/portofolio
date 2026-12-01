@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#141414"/>
+  <!-- Architectural Corner Accents -->
+  <path d="M28 52V28H52M348 28H372V52M372 448V472H348M52 472H28V448" stroke="#262626" stroke-width="2" stroke-linecap="round"/>
+  <!-- Minimal Silhouette Portrait -->
+  <circle cx="200" cy="182" r="64" fill="#1F1F1F" stroke="#404040" stroke-width="2"/>
+  <path d="M88 416C88 342 136 296 200 296C264 296 312 342 312 416" fill="#1F1F1F" stroke="#404040" stroke-width="2" stroke-linecap="round"/>
+  <!-- Accent Tag -->
+  <rect x="128" y="428" width="144" height="28" rx="6" fill="#0A0A0A" stroke="#262626"/>
+  <circle cx="144" cy="442" r="4" fill="#EA580C"/>
+  <rect x="156" y="438" width="98" height="8" rx="3" fill="#737373"/>
+</svg>

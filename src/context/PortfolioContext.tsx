@@ -36,7 +36,16 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       .then((stored) => {
         if (!active) return;
         if (stored && stored.profile && Array.isArray(stored.projects)) {
-          setData(stored);
+          setData({
+            ...defaultPortfolioData,
+            ...stored,
+            profile: { ...defaultPortfolioData.profile, ...stored.profile },
+            biodata: {
+              ...defaultPortfolioData.biodata,
+              ...(stored.biodata ?? {}),
+            },
+            footer: { ...defaultPortfolioData.footer, ...(stored.footer ?? {}) },
+          });
           setIsCustomized(true);
         }
       })

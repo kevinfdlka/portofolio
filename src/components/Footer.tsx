@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { Settings2 } from "lucide-react";
 import { usePortfolio } from "@/context/PortfolioContext";
 
 export function Footer() {
@@ -26,16 +24,6 @@ export function Footer() {
           >
             Ke atas ↑
           </a>
-          <span aria-hidden="true" className="text-[#D4D4D4] dark:text-[#262626]">
-            /
-          </span>
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[#EA580C] dark:hover:text-[#F97316]"
-          >
-            <Settings2 className="h-3.5 w-3.5" />
-            <span>Panel Admin</span>
-          </Link>
         </div>
       </div>
     </footer>
