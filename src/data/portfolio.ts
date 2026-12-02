@@ -5,17 +5,30 @@ export interface SkillCategory {
   items: string[];
 }
 
+export interface ServiceItem {
+  id: string;
+  title: string;
+  badge: string;
+  description: string;
+  deliverables: string[];
+  waPrompt: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   category: string;
   year: string;
   image: string;
+  /** Screenshot tambahan yang ditampilkan saat pengunjung klik "Liat Detail & Preview" */
+  gallery?: string[];
   problem: string;
   solution: string;
   impact?: string;
   techStack: string[];
+  /** Kosongkan jika proyek bersifat internal / private (tidak dibuka ke publik) */
   liveUrl: string;
+  /** Kosongkan jika source code bersifat private */
   repoUrl: string;
 }
 
@@ -62,6 +75,7 @@ export interface PortfolioData {
     highlights: Array<{ label: string; value: string }>;
   };
   skills: SkillCategory[];
+  services: ServiceItem[];
   projects: ProjectItem[];
   timeline: TimelineItem[];
   biodata: BiodataInfo;
@@ -101,7 +115,8 @@ export const defaultPortfolioData: PortfolioData = {
     {
       id: "backend-db",
       title: "Web App & Manajemen Sistem",
-      subtitle: "Bikin logika aplikasi, ngolah data & atur hak akses biar gak acak-acakan",
+      subtitle:
+        "Bikin logika aplikasi, ngolah data & atur hak akses biar gak acak-acakan",
       items: [
         "Next.js (App Router)",
         "Node.js & TypeScript",
@@ -116,7 +131,8 @@ export const defaultPortfolioData: PortfolioData = {
     {
       id: "frontend-ui",
       title: "Frontend & UI / Web Design",
-      subtitle: "Tampilan bersih, responsif, dan nyaman banget dipake di HP maupun laptop",
+      subtitle:
+        "Tampilan bersih, responsif, dan nyaman banget dipake di HP maupun laptop",
       items: [
         "React & Next.js",
         "Tailwind CSS",
@@ -131,7 +147,8 @@ export const defaultPortfolioData: PortfolioData = {
     {
       id: "tools-infra",
       title: "IT Support & Infrastructure",
-      subtitle: "Beresin kendala perangkat, jaringan kantor, sampai deploy web aman",
+      subtitle:
+        "Beresin kendala perangkat, jaringan kantor, sampai deploy web aman",
       items: [
         "Hardware & Software Support",
         "Windows & Linux Admin",
@@ -144,6 +161,48 @@ export const defaultPortfolioData: PortfolioData = {
       ],
     },
   ],
+  services: [
+    {
+      id: "srv-it-support",
+      title: "IT Support & Maintenance",
+      badge: "Operasional Aman",
+      description:
+        "Bantuin beresin kendala harian perangkat & jaringan biar tim gak keganggu masalah teknis.",
+      deliverables: [
+        "Troubleshooting PC, laptop, printer & software",
+        "Setup & perawatan jaringan LAN / Wi-Fi / VPN",
+        "Inventaris aset IT, backup rutin & helpdesk",
+      ],
+      waPrompt: "Halo Kevin! Mau tanya-tanya soal bantuan / posisi IT Support nih.",
+    },
+    {
+      id: "srv-web-system",
+      title: "Web App & Manajemen Sistem",
+      badge: "Kerja Lebih Sat-set",
+      description:
+        "Bikin aplikasi web custom buat ngatur data, stok, transaksi, hingga portal admin berbasis role.",
+      deliverables: [
+        "Dashboard manajemen data & laporan otomatis",
+        "Sistem login & pembagian hak akses (RBAC)",
+        "Deploy rapi, cepat, dan gampang dipakai tim",
+      ],
+      waPrompt:
+        "Halo Kevin! Mau ngobrol soal pembuatan Web App / Manajemen Sistem nih.",
+    },
+    {
+      id: "srv-ui-design",
+      title: "UI / Web Design",
+      badge: "Tampilan Kece & Rapi",
+      description:
+        "Rancang tampilan website, landing page, atau redesign dashboard biar modern dan gampang dipahami user.",
+      deliverables: [
+        "Desain UI responsif untuk HP & desktop (Figma)",
+        "Company profile, portofolio & landing page",
+        "Redesign tampilan sistem lama biar lebih fresh",
+      ],
+      waPrompt: "Halo Kevin! Mau diskusi soal jasa / proyek UI & Web Design nih.",
+    },
+  ],
   projects: [
     {
       id: "sim-operasional",
@@ -151,59 +210,64 @@ export const defaultPortfolioData: PortfolioData = {
       category: "Manajemen Sistem",
       year: "2026",
       image: "/projects/erp-system.svg",
+      gallery: [],
       problem:
         "Catetan stok barang, request internal, sampai laporan harian masih mencar-mencar di banyak file Excel. Jadinya sering selisih angka dan bikin pusing tiap mau rekap.",
       solution:
         "Dibikinin satu web manajemen terpusat buat pantau barang keluar-masuk, approval permintaan, sampai download laporan otomatis cuma sekali klik.",
       impact: "Rekap harian jadi 60% lebih cepet dan drama salah ketik jauh berkurang.",
       techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
-      liveUrl: "https://opscore-demo.example.com",
-      repoUrl: "https://github.com/kevinfdlka",
+      liveUrl: "",
+      repoUrl: "",
     },
     {
       id: "valas-flow",
       title: "ValasFlow — Web Pencatatan Transaksi & Kas",
-      category: "Web App Transaksi",
+      category: "Web App",
       year: "2025",
       image: "/projects/valas-flow.svg",
+      gallery: [],
       problem:
         "Ngitung transaksi multi-mata uang sama ngecek kas harian secara manual rawan banget bikin selisih dan makan waktu pas tutup hari.",
       solution:
         "Dirancangin web transaksi dengan hitungan otomatis, filter riwayat yang gampang dicari, cetak struk rapi, plus ringkasan kas real-time.",
       impact: "Ratusan transaksi harian kecatat rapi dan gampang dicek kapan aja.",
       techStack: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
-      liveUrl: "https://valasflow-demo.example.com",
-      repoUrl: "https://github.com/kevinfdlka",
+      liveUrl: "",
+      repoUrl: "",
     },
     {
       id: "role-gate",
       title: "RoleGate — Portal Admin Berbasis Role (RBAC)",
-      category: "Access Control & Ops",
+      category: "UI Design & Web",
       year: "2025",
       image: "/projects/role-gate.svg",
+      gallery: [],
       problem:
         "Tim beda divisi butuh batasan akses menu yang jelas biar data penting gak sembarangan dibuka atau salah pencet sama pihak yang gak berwenang.",
       solution:
         "Bikin sistem admin multi-role (Admin, Supervisor, Staff) dengan pengaturan izin per menu, alur approval berjenjang, dan riwayat aktivitas lengkap.",
       impact: "Hak akses lintas divisi jadi rapi, aman, dan gampang dipantau.",
       techStack: ["TypeScript", "React", "Laravel", "MySQL", "RBAC"],
-      liveUrl: "https://rolegate-demo.example.com",
-      repoUrl: "https://github.com/kevinfdlka",
+      liveUrl: "",
+      repoUrl: "",
     },
     {
       id: "infra-pulse",
       title: "InfraPulse — Helpdesk IT Support & Data Aset",
-      category: "IT Support & Asset",
+      category: "IT Support",
       year: "2024",
       image: "/projects/infra-pulse.svg",
+      gallery: [],
       problem:
         "Lapor kendala PC, printer, atau Wi-Fi sebelumnya cuma lewat chat grup, alhasil sering tenggelam dan data perangkat kantor jadi gak ke-track.",
       solution:
         "Dibangunin web ticketing IT Support plus pendataan aset (PC, printer, router, lisensi) lengkap sama status pengerjaan dan riwayat servisnya.",
-      impact: "Penanganan kendala IT jadi lebih cepat ketauan dan aset kantor tertib semua.",
+      impact:
+        "Penanganan kendala IT jadi lebih cepat ketauan dan aset kantor tertib semua.",
       techStack: ["Next.js", "TypeScript", "PostgreSQL", "IT Support"],
-      liveUrl: "https://infrapulse-demo.example.com",
-      repoUrl: "https://github.com/kevinfdlka",
+      liveUrl: "",
+      repoUrl: "",
     },
   ],
   timeline: [
@@ -265,7 +329,10 @@ export const defaultPortfolioData: PortfolioData = {
     details: [
       { label: "Nama Lengkap", value: "Kevin Fadlika" },
       { label: "Domisili", value: "Indonesia" },
-      { label: "Fokus Bidang", value: "Web App, Manajemen Sistem, IT Support & Design" },
+      {
+        label: "Fokus Bidang",
+        value: "Web App, Manajemen Sistem, IT Support & Design",
+      },
       { label: "Bahasa", value: "Indonesia (Aktif), English (Teknis)" },
       { label: "Ketersediaan", value: "Full-time / Remote / Onsite / Freelance" },
     ],
@@ -289,6 +356,7 @@ export const defaultPortfolioData: PortfolioData = {
   footer: {
     copyrightHolder: "Kevin Fadlika",
     copyrightYear: "2026",
-    tagline: "Diracik pakai Next.js, TypeScript & Tailwind CSS — ringan, ngebut, anti lemot.",
+    tagline:
+      "Diracik pakai Next.js, TypeScript & Tailwind CSS — ringan, ngebut, anti lemot.",
   },
 };

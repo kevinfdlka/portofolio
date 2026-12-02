@@ -28,6 +28,9 @@ export function mergeWithDefaults(partial: Partial<PortfolioData>): PortfolioDat
     skills: Array.isArray(partial.skills)
       ? partial.skills
       : defaultPortfolioData.skills,
+    services: Array.isArray(partial.services)
+      ? partial.services
+      : defaultPortfolioData.services,
     projects: Array.isArray(partial.projects)
       ? partial.projects
       : defaultPortfolioData.projects,

@@ -3,6 +3,7 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSkillsSection } from "@/components/AboutSkillsSection";
+import { ServicesSection } from "@/components/ServicesSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -16,6 +17,7 @@ export function PortfolioHome() {
       <main className="flex-1">
         <HeroSection />
         <AboutSkillsSection />
+        <ServicesSection />
         <ProjectsSection />
         <ExperienceSection />
         <ContactSection />

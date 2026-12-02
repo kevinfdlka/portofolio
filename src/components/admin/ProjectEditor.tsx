@@ -23,17 +23,18 @@ function createEmptyProject(): ProjectItem {
   return {
     id: `proj-${Date.now()}`,
     title: "Proyek Baru",
-    category: "Web Application",
+    category: "Web App",
     year: String(new Date().getFullYear()),
     image: "/projects/erp-system.svg",
+    gallery: [],
     problem:
-      "Ringkas permasalahan bisnis utama yang melatarbelakangi proyek ini.",
+      "Ringkas tantangan atau masalah utama yang diselesaikan di proyek ini.",
     solution:
-      "Jelaskan solusi teknis dan arsitektur yang diterapkan untuk menyelesaikannya.",
+      "Jelaskan solusi teknis & tampilan yang dibuat biar kerjaan makin ringan.",
     impact: "",
     techStack: ["Next.js", "TypeScript", "PostgreSQL"],
-    liveUrl: "https://example.com",
-    repoUrl: "https://github.com/username/repo",
+    liveUrl: "",
+    repoUrl: "",
   };
 }
 
@@ -42,7 +43,9 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
   const [uploadStatus, setUploadStatus] = useState<string>("");
   const [uploadError, setUploadError] = useState<string>("");
   const [isDragging, setIsDragging] = useState(false);
+  const [galleryBusy, setGalleryBusy] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const galleryInputRef = useRef<HTMLInputElement | null>(null);
 
   const selectedProject =
     projects.find((p) => p.id === selectedId) ?? projects[0] ?? null;
@@ -108,6 +111,32 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
     setIsDragging(false);
     const file = e.dataTransfer.files?.[0];
     if (file) void processFile(file);
+  };
+
+  const handleUploadGallery = async (files: FileList) => {
+    if (!selectedProject || files.length === 0) return;
+    setGalleryBusy(true);
+    setUploadError("");
+    try {
+      const uploadedUrls: string[] = [];
+      for (const file of Array.from(files)) {
+        const { url } = await uploadImageAsset(file, "projects", 1200, 0.82);
+        uploadedUrls.push(url);
+      }
+      const existing = Array.isArray(selectedProject.gallery)
+        ? selectedProject.gallery
+        : [];
+      updateSelected({ gallery: [...existing, ...uploadedUrls] });
+      setUploadStatus(
+        `${uploadedUrls.length} screenshot galeri ditambahkan — klik Simpan biar live!`
+      );
+    } catch (err) {
+      setUploadError(
+        err instanceof Error ? err.message : "Gagal mengunggah galeri."
+      );
+    } finally {
+      setGalleryBusy(false);
+    }
   };
 
   const inputClass =
@@ -409,28 +438,106 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
               />
             </div>
 
+            {/* Extra Screenshots Gallery */}
+            <div className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-4 dark:border-[#262626] dark:bg-[#141414]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5]">
+                    Galeri Screenshot Tambahan (Opsional)
+                  </p>
+                  <p className="text-[11px] text-[#737373]">
+                    Cocok buat proyek internal/private biar pengunjung bisa liat beberapa tampilan tanpa buka aplikasi aslinya.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={galleryBusy}
+                  onClick={() => galleryInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#111111] hover:border-[#EA580C] hover:text-[#EA580C] disabled:opacity-50 dark:border-[#262626] dark:bg-[#0D0D0D] dark:text-[#F5F5F5]"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>{galleryBusy ? "Mengunggah..." : "Tambah Screenshot"}</span>
+                </button>
+                <input
+                  ref={galleryInputRef}
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="hidden"
+                  onChange={(e) => {
+                    if (e.target.files) void handleUploadGallery(e.target.files);
+                    e.target.value = "";
+                  }}
+                />
+              </div>
+
+              {selectedProject.gallery && selectedProject.gallery.length > 0 && (
+                <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+                  {selectedProject.gallery.map((imgUrl, idx) => (
+                    <div
+                      key={`${imgUrl.slice(0, 24)}-${idx}`}
+                      className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[#E5E5E5] bg-[#0D0D0D] dark:border-[#262626]"
+                    >
+                      <Image
+                        src={imgUrl}
+                        alt={`Screenshot ${idx + 1}`}
+                        fill
+                        unoptimized={
+                          imgUrl.startsWith("data:") ||
+                          imgUrl.startsWith("http")
+                        }
+                        className="object-cover"
+                      />
+                      <button
+                        type="button"
+                        aria-label="Hapus screenshot"
+                        onClick={() =>
+                          updateSelected({
+                            gallery: (selectedProject.gallery ?? []).filter(
+                              (_, i) => i !== idx
+                            ),
+                          })
+                        }
+                        className="absolute top-1 right-1 rounded-md bg-[#000000]/80 p-1 text-[#FFFFFF] hover:bg-[#DC2626]"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
-                  URL Live Demo
+                  URL Live Demo (Opsional)
                 </label>
                 <input
                   type="url"
                   value={selectedProject.liveUrl}
                   onChange={(e) => updateSelected({ liveUrl: e.target.value })}
+                  placeholder="Kosongkan jika proyek internal / private"
                   className={inputClass}
                 />
+                <p className="mt-1 font-mono text-[10px] text-[#737373]">
+                  Kalau kosong, tombol otomatis jadi &quot;Minta Demo via WA&quot; + label Internal.
+                </p>
               </div>
               <div>
                 <label className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
-                  URL Source Code
+                  URL Source Code (Opsional)
                 </label>
                 <input
                   type="url"
                   value={selectedProject.repoUrl}
                   onChange={(e) => updateSelected({ repoUrl: e.target.value })}
+                  placeholder="Kosongkan jika repository private"
                   className={inputClass}
                 />
+                <p className="mt-1 font-mono text-[10px] text-[#737373]">
+                  Tombol &quot;Intip Kode&quot; hanya tampil kalau URL diisi.
+                </p>
               </div>
             </div>
           </div>

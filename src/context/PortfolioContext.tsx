@@ -41,6 +41,9 @@ function mergeSafe(stored: Partial<PortfolioData>): PortfolioData {
     skills: Array.isArray(stored.skills)
       ? stored.skills
       : defaultPortfolioData.skills,
+    services: Array.isArray(stored.services)
+      ? stored.services
+      : defaultPortfolioData.services,
     projects: Array.isArray(stored.projects)
       ? stored.projects
       : defaultPortfolioData.projects,

@@ -226,12 +226,22 @@ export function generatePortfolioTsFile(data: PortfolioData): string {
   items: string[];
 }
 
+export interface ServiceItem {
+  id: string;
+  title: string;
+  badge: string;
+  description: string;
+  deliverables: string[];
+  waPrompt: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   category: string;
   year: string;
   image: string;
+  gallery?: string[];
   problem: string;
   solution: string;
   impact?: string;
@@ -283,6 +293,7 @@ export interface PortfolioData {
     highlights: Array<{ label: string; value: string }>;
   };
   skills: SkillCategory[];
+  services: ServiceItem[];
   projects: ProjectItem[];
   timeline: TimelineItem[];
   biodata: BiodataInfo;
