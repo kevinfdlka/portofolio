@@ -4,7 +4,7 @@ import { useRef, useState, type DragEvent } from "react";
 import Image from "next/image";
 import { Plus, Trash2, UploadCloud, X } from "lucide-react";
 import type { BiodataInfo, EducationItem } from "@/data/portfolio";
-import { compressImageFile } from "@/lib/storage";
+import { uploadImageAsset } from "@/lib/storage";
 
 interface BiodataEditorProps {
   biodata: BiodataInfo;
@@ -22,11 +22,20 @@ export function BiodataEditor({ biodata, onChange }: BiodataEditorProps) {
 
   const processPhoto = async (file: File) => {
     setUploadError("");
-    setUploadStatus("Mengompresi foto profil...");
+    setUploadStatus("Mengompresi & upload foto profil...");
     try {
-      const { dataUrl, sizeKb } = await compressImageFile(file, 800, 0.85);
-      onChange({ ...biodata, photo: dataUrl });
-      setUploadStatus(`Foto profil siap (${sizeKb} KB, teroptimasi otomatis).`);
+      const { url, sizeKb, storage } = await uploadImageAsset(
+        file,
+        "profile",
+        800,
+        0.85
+      );
+      onChange({ ...biodata, photo: url });
+      setUploadStatus(
+        storage === "vercel-blob"
+          ? `Foto terunggah ke Vercel Blob (${sizeKb} KB) — klik Simpan biar langsung live!`
+          : `Foto tersimpan lokal (${sizeKb} KB). Hubungkan Vercel Blob di dashboard Vercel agar tampil di semua browser.`
+      );
     } catch (err) {
       setUploadStatus("");
       setUploadError(

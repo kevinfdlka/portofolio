@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
-import { compressImageFile } from "@/lib/storage";
+import { uploadImageAsset } from "@/lib/storage";
 
 interface ProjectEditorProps {
   projects: ProjectItem[];
@@ -81,11 +81,20 @@ export function ProjectEditor({ projects, onChange }: ProjectEditorProps) {
 
   const processFile = async (file: File) => {
     setUploadError("");
-    setUploadStatus("Mengompresi gambar...");
+    setUploadStatus("Mengompresi & upload gambar...");
     try {
-      const { dataUrl, sizeKb } = await compressImageFile(file, 1200, 0.82);
-      updateSelected({ image: dataUrl });
-      setUploadStatus(`Gambar siap (${sizeKb} KB, teroptimasi otomatis).`);
+      const { url, sizeKb, storage } = await uploadImageAsset(
+        file,
+        "projects",
+        1200,
+        0.82
+      );
+      updateSelected({ image: url });
+      setUploadStatus(
+        storage === "vercel-blob"
+          ? `Terunggah ke Vercel Blob (${sizeKb} KB) — klik Simpan biar langsung live!`
+          : `Tersimpan lokal (${sizeKb} KB). Hubungkan Vercel Blob di dashboard Vercel agar tampil di semua browser.`
+      );
     } catch (err) {
       setUploadStatus("");
       setUploadError(

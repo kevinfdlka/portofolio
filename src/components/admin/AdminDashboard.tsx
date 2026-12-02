@@ -1,11 +1,13 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   Briefcase,
   Check,
+  Cloud,
+  CloudOff,
   Code2,
   Download,
   FolderKanban,
@@ -38,88 +40,120 @@ type AdminTab =
   | "timeline"
   | "publish";
 
-const SESSION_AUTH_KEY = "portfolio_admin_unlocked_v1";
-const EXPECTED_PASSCODE =
-  process.env.NEXT_PUBLIC_ADMIN_PASSCODE?.trim() || "kazekage01";
-
-const authListeners = new Set<() => void>();
-function subscribeAuth(listener: () => void) {
-  authListeners.add(listener);
-  return () => {
-    authListeners.delete(listener);
-  };
-}
-function getAuthClientSnapshot(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    return window.sessionStorage.getItem(SESSION_AUTH_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-function getAuthServerSnapshot(): boolean {
-  return false;
-}
-function setSessionAuth(unlocked: boolean) {
-  try {
-    if (unlocked) {
-      window.sessionStorage.setItem(SESSION_AUTH_KEY, "1");
-    } else {
-      window.sessionStorage.removeItem(SESSION_AUTH_KEY);
-    }
-  } catch {
-    // ignore
-  }
-  authListeners.forEach((l) => l());
-}
-
 export function AdminDashboard() {
-  const { data, isCustomized, updatePortfolio, resetPortfolio } = usePortfolio();
+  const {
+    data,
+    blobConfigured: contextBlobConfigured,
+    storageMode,
+    updatePortfolio,
+    resetPortfolio,
+  } = usePortfolio();
 
-  const unlocked = useSyncExternalStore(
-    subscribeAuth,
-    getAuthClientSnapshot,
-    getAuthServerSnapshot
-  );
+  const [authChecked, setAuthChecked] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
+  const [serverBlobReady, setServerBlobReady] = useState(false);
   const [passcodeInput, setPasscodeInput] = useState("");
   const [authError, setAuthError] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
 
   const [activeTab, setActiveTab] = useState<AdminTab>("projects");
   const [draft, setDraft] = useState<PortfolioData>(data);
   const [dirty, setDirty] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [saveToast, setSaveToast] = useState("");
+  const [saveError, setSaveError] = useState("");
   const [importError, setImportError] = useState("");
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
+  const blobReady = serverBlobReady || contextBlobConfigured;
   const activeDraft = dirty ? draft : data;
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/auth", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((json: { authenticated?: boolean; blobConfigured?: boolean }) => {
+        if (!active) return;
+        setUnlocked(Boolean(json.authenticated));
+        setServerBlobReady(Boolean(json.blobConfigured));
+      })
+      .catch(() => {
+        if (active) setUnlocked(false);
+      })
+      .finally(() => {
+        if (active) setAuthChecked(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const updateDraft = (updater: (prev: PortfolioData) => PortfolioData) => {
     setDraft((prev) => updater(dirty ? prev : data));
     setDirty(true);
     setSaveToast("");
+    setSaveError("");
   };
 
-  const handleLogin = (e: FormEvent<HTMLFormElement>) => {
+  const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (passcodeInput.trim() === EXPECTED_PASSCODE) {
-      setAuthError("");
+    setAuthBusy(true);
+    setAuthError("");
+    try {
+      const res = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passcode: passcodeInput }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        blobConfigured?: boolean;
+        error?: string;
+      };
+
+      if (!res.ok || !json.ok) {
+        setAuthError(json.error || "Passcode tidak valid. Silakan coba lagi.");
+        return;
+      }
+
       setDraft(data);
-      setSessionAuth(true);
-    } else {
-      setAuthError("Passcode tidak valid. Silakan coba lagi.");
+      setServerBlobReady(Boolean(json.blobConfigured));
+      setUnlocked(true);
+      setPasscodeInput("");
+    } catch {
+      setAuthError("Gagal menghubungi server. Coba lagi ya.");
+    } finally {
+      setAuthBusy(false);
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await fetch("/api/admin/auth", { method: "DELETE" }).catch(() => {});
     setPasscodeInput("");
-    setSessionAuth(false);
+    setUnlocked(false);
   };
 
   const handleSave = async () => {
-    await updatePortfolio(activeDraft);
-    setDirty(false);
-    setSaveToast("Perubahan tersimpan & langsung aktif di halaman utama!");
-    window.setTimeout(() => setSaveToast(""), 3500);
+    setSaving(true);
+    setSaveError("");
+    setSaveToast("");
+    try {
+      const result = await updatePortfolio(activeDraft);
+      setDirty(false);
+      setSaveToast(
+        result.storage === "vercel-blob"
+          ? "Tersimpan ke Vercel Blob! Perubahan langsung live di semua HP & browser."
+          : "Tersimpan lokal di browser ini (Vercel Blob belum dihubungkan di dashboard Vercel)."
+      );
+      window.setTimeout(() => setSaveToast(""), 5000);
+    } catch (err) {
+      setSaveError(
+        err instanceof Error ? err.message : "Gagal menyimpan perubahan."
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleReset = async () => {
@@ -127,9 +161,19 @@ export function AdminDashboard() {
       "Reset seluruh data portofolio kembali ke bawaan src/data/portfolio.ts?"
     );
     if (!confirmed) return;
-    await resetPortfolio();
-    setDirty(false);
-    setSaveToast("Data berhasil dikembalikan ke default.");
+    setSaving(true);
+    setSaveError("");
+    try {
+      await resetPortfolio();
+      setDirty(false);
+      setSaveToast("Data berhasil dikembalikan ke default.");
+    } catch (err) {
+      setSaveError(
+        err instanceof Error ? err.message : "Gagal mereset data."
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleExportTs = () => {
@@ -155,9 +199,13 @@ export function AdminDashboard() {
       }
       setDraft(parsed);
       setDirty(true);
-      await updatePortfolio(parsed);
+      const result = await updatePortfolio(parsed);
       setDirty(false);
-      setSaveToast("Backup JSON berhasil diimpor dan diterapkan!");
+      setSaveToast(
+        result.storage === "vercel-blob"
+          ? "Backup JSON berhasil diimpor & langsung live di Vercel Blob!"
+          : "Backup JSON berhasil diimpor ke browser lokal!"
+      );
     } catch (err) {
       setImportError(
         err instanceof Error ? err.message : "Gagal membaca file JSON."
@@ -167,6 +215,14 @@ export function AdminDashboard() {
 
   const inputClass =
     "w-full rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2 text-sm text-[#111111] focus:border-[#EA580C] focus:outline-none dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:focus:border-[#EA580C]";
+
+  if (!authChecked) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] font-mono text-xs text-[#737373] dark:bg-[#000000]">
+        Memeriksa sesi admin...
+      </div>
+    );
+  }
 
   if (!unlocked) {
     return (
@@ -189,7 +245,7 @@ export function AdminDashboard() {
             Panel Admin Portofolio
           </h1>
           <p className="mt-1.5 text-sm text-[#525252] dark:text-[#A3A3A3]">
-            Masukkan passcode untuk mengunggah gambar proyek dan memperbarui informasi portofolio Anda.
+            Masukkan passcode untuk mengunggah foto dan memperbarui konten portofolio langsung dari HP atau laptop.
           </p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -216,10 +272,11 @@ export function AdminDashboard() {
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#EA580C] dark:bg-[#F5F5F5] dark:text-[#000000] dark:hover:bg-[#EA580C] dark:hover:text-[#FFFFFF]"
+              disabled={authBusy}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#EA580C] disabled:opacity-60 dark:bg-[#F5F5F5] dark:text-[#000000] dark:hover:bg-[#EA580C] dark:hover:text-[#FFFFFF]"
             >
               <ShieldCheck className="h-4 w-4" />
-              <span>Masuk ke Panel Admin</span>
+              <span>{authBusy ? "Memverifikasi..." : "Masuk ke Panel Admin"}</span>
             </button>
           </form>
         </div>
@@ -241,15 +298,38 @@ export function AdminDashboard() {
               <span className="hidden sm:inline">Lihat Website</span>
             </Link>
             <div>
-              <h1 className="text-sm font-bold text-[#111111] sm:text-base dark:text-[#F5F5F5]">
-                Admin CMS Portofolio
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-sm font-bold text-[#111111] sm:text-base dark:text-[#F5F5F5]">
+                  Admin CMS
+                </h1>
+                <span
+                  className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                    blobReady
+                      ? "bg-[#EA580C]/15 text-[#EA580C]"
+                      : "border border-[#E5E5E5] bg-[#FAFAFA] text-[#737373] dark:border-[#262626] dark:bg-[#141414]"
+                  }`}
+                >
+                  {blobReady ? (
+                    <>
+                      <Cloud className="h-3 w-3" />
+                      <span>Vercel Blob Aktif</span>
+                    </>
+                  ) : (
+                    <>
+                      <CloudOff className="h-3 w-3" />
+                      <span>Mode Lokal</span>
+                    </>
+                  )}
+                </span>
+              </div>
               <p className="hidden font-mono text-[10px] text-[#737373] sm:block">
                 {dirty
-                  ? "Ada perubahan yang belum disimpan"
-                  : isCustomized
-                  ? "Data kustom aktif (tersimpan di browser)"
-                  : "Menggunakan data bawaan src/data/portfolio.ts"}
+                  ? "Ada perubahan yang belum disimpan — klik Simpan di kanan"
+                  : storageMode === "cloud"
+                  ? "Sinkron langsung dengan Vercel Blob (live di semua browser)"
+                  : blobReady
+                  ? "Vercel Blob siap — klik Simpan untuk publish perubahan ke semua browser"
+                  : "Hubungkan Vercel Blob di Dashboard Vercel agar live di semua HP/browser"}
               </p>
             </div>
           </div>
@@ -257,11 +337,12 @@ export function AdminDashboard() {
           <div className="flex items-center gap-2">
             <button
               type="button"
+              disabled={saving}
               onClick={handleSave}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#EA580C] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#C2410C]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#EA580C] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#C2410C] disabled:opacity-60"
             >
               <Save className="h-3.5 w-3.5" />
-              <span>Simpan</span>
+              <span>{saving ? "Menyimpan..." : "Simpan"}</span>
             </button>
 
             <ThemeToggle />
@@ -283,6 +364,11 @@ export function AdminDashboard() {
           <div className="mb-6 flex items-center gap-2 rounded-xl border border-[#EA580C] bg-[#EA580C]/10 px-4 py-3 font-mono text-xs font-semibold text-[#EA580C]">
             <Check className="h-4 w-4 shrink-0" />
             <span>{saveToast}</span>
+          </div>
+        )}
+        {saveError && (
+          <div className="mb-6 rounded-xl border border-[#DC2626] bg-[#DC2626]/10 px-4 py-3 font-mono text-xs font-semibold text-[#DC2626]">
+            {saveError}
           </div>
         )}
 
@@ -791,28 +877,32 @@ export function AdminDashboard() {
           <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 dark:border-[#262626] dark:bg-[#0D0D0D]">
               <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                Publikasi Permanen ke Vercel (Tanpa Database)
+                Status Cloud Storage (Vercel Blob)
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
-                Saat Anda menekan <strong>Simpan</strong>, perubahan langsung tersimpan di browser ini (IndexedDB) agar bisa dipratinjau. Untuk mempublikasikan gambar dan konten baru secara permanen di Vercel Hobby tier:
-              </p>
-              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-xs text-[#525252] dark:text-[#D4D4D4]">
-                <li>Klik tombol <strong>Unduh src/data/portfolio.ts</strong> di bawah.</li>
-                <li>
-                  Timpa file <code className="font-mono">src/data/portfolio.ts</code> di repository Anda.
-                </li>
-                <li>
-                  Jalankan <code className="font-mono">git push</code> — Vercel akan otomatis build ulang situs Anda.
-                </li>
-              </ol>
+              {blobReady ? (
+                <p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+                  <strong className="text-[#EA580C]">Vercel Blob aktif!</strong> Setiap foto yang Anda upload dan tombol <strong>Simpan</strong> yang Anda klik (baik dari HP maupun laptop) langsung tersimpan ke cloud dan otomatis muncul di semua browser pengunjung.
+                </p>
+              ) : (
+                <>
+                  <p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+                    Vercel Blob belum terdeteksi pada environment ini. Untuk mengaktifkan upload langsung dari HP agar muncul di semua browser:
+                  </p>
+                  <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-xs text-[#525252] dark:text-[#D4D4D4]">
+                    <li>Buka dashboard project Anda di <strong>vercel.com</strong>.</li>
+                    <li>Masuk ke tab <strong>Storage</strong> → klik <strong>Create Database</strong> → pilih <strong>Blob</strong>.</li>
+                    <li>Hubungkan ke project <strong>portofolio</strong> lalu klik <strong>Redeploy</strong> sekali.</li>
+                  </ol>
+                </>
+              )}
 
               <button
                 type="button"
                 onClick={handleExportTs}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#EA580C] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#C2410C]"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-2.5 font-mono text-xs font-medium text-[#111111] transition-colors hover:border-[#EA580C] hover:text-[#EA580C] dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5]"
               >
                 <Download className="h-4 w-4" />
-                <span>Unduh src/data/portfolio.ts</span>
+                <span>Unduh Cadangan src/data/portfolio.ts</span>
               </button>
             </div>
 

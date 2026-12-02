@@ -149,6 +149,71 @@ export async function compressImageFile(
   }
 }
 
+async function dataUrlToFile(dataUrl: string, baseName: string): Promise<File> {
+  const res = await fetch(dataUrl);
+  const blob = await res.blob();
+  const ext = blob.type.split("/")[1]?.replace("svg+xml", "svg") || "webp";
+  return new File([blob], `${baseName}.${ext}`, { type: blob.type });
+}
+
+/**
+ * Mengompresi gambar lalu mengunggahnya ke Vercel Blob melalui /api/upload.
+ * Jika Vercel Blob belum dihubungkan (mis. saat dev lokal), otomatis fallback ke dataUrl lokal.
+ */
+export async function uploadImageAsset(
+  file: File,
+  folder: "projects" | "profile",
+  maxWidth = 1200,
+  quality = 0.82
+): Promise<{
+  url: string;
+  sizeKb: number;
+  storage: "vercel-blob" | "local-fallback";
+}> {
+  const { dataUrl, sizeKb } = await compressImageFile(file, maxWidth, quality);
+  const baseName =
+    file.name
+      .replace(/\.[^.]+$/, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9-_]/g, "-") || "upload";
+
+  const compressedFile = await dataUrlToFile(dataUrl, baseName);
+  const formData = new FormData();
+  formData.append("file", compressedFile);
+  formData.append("folder", folder);
+
+  const response = await fetch("/api/upload", {
+    method: "POST",
+    body: formData,
+  });
+
+  const payload = (await response.json().catch(() => ({}))) as {
+    ok?: boolean;
+    url?: string | null;
+    storage?: "vercel-blob" | "local-fallback";
+    sizeKb?: number;
+    error?: string;
+  };
+
+  if (!response.ok) {
+    throw new Error(payload.error || "Gagal mengunggah gambar ke server.");
+  }
+
+  if (payload.storage === "vercel-blob" && payload.url) {
+    return {
+      url: payload.url,
+      sizeKb: payload.sizeKb ?? sizeKb,
+      storage: "vercel-blob",
+    };
+  }
+
+  return {
+    url: dataUrl,
+    sizeKb,
+    storage: "local-fallback",
+  };
+}
+
 /**
  * Menghasilkan isi file src/data/portfolio.ts yang valid & siap di-commit ke Git/Vercel.
  */
